@@ -4823,7 +4823,7 @@ def wrinkle(
     wrinkleIntensity: float | Unset = UNSET,
     wi: float | Unset = UNSET,
 ) -> tuple[Node, ...]:
-    'Return wrinkle-created nodes as wrapped native node instances.'
+    'Return wrinkle-created nodes as wrapped native node instances.\n\nNote: Maya 2027 runtime accepts ``style`` values ``"radial"`` and ``"lines"``.'
     kwargs = {
         "axis": axis,
         "ax": ax,

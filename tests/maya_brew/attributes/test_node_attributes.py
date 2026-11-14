@@ -28,6 +28,19 @@ def indexed_attribute_path(request):
     return path
 
 
+@pytest.fixture(
+    params=[("byte", 7), ("short", -1234), ("long", 70000)],
+    ids=["byte", "short", "long"],
+)
+def integer_attribute_path(request):
+    attribute_type, value = request.param
+    node = cmds.createNode("network", name="integer_attribute")
+    cmds.addAttr(node, longName="value", attributeType=attribute_type)
+    path = f"{node}.value"
+    cmds.setAttr(path, value)
+    return path
+
+
 def test_cast_attributes(brew_transform):
     tx = Attribute(f"{brew_transform.node_path}.translateX")
     assert isinstance(tx, FloatAttribute)
@@ -61,6 +74,16 @@ def test_numeric_attribute_factory_dispatch(non_dag_plug):
     attribute = Attribute(non_dag_plug)
 
     assert type(attribute) is FloatAttribute
+
+
+def test_integer_attribute_value_matches_maya(integer_attribute_path):
+    native_value = cmds.getAttr(integer_attribute_path)
+    attribute = Attribute(integer_attribute_path)
+
+    value = attribute.get()
+
+    assert value == native_value
+    assert type(value) is type(native_value)
 
 
 def test_factory_resolves_indexed_attribute_path(indexed_attribute_path):

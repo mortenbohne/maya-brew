@@ -4,7 +4,11 @@ import maya.cmds as cmds
 import maya_brew.nodes.casting
 import maya_brew.nodes.node_types
 import pytest
-from maya_brew.attributes.node_attribute import Attribute
+from maya_brew.attributes._foundation.attribute_extensions import (
+    Attribute,
+    NumericBooleanAttribute,
+    UnitDistanceAttribute,
+)
 from maya_brew.exceptions import MayaBrewAttributeError
 
 
@@ -71,7 +75,6 @@ def test_list_attributes(brew_transform):
 
 def test_node_at_returns_attribute(brew_transform):
     attr = brew_transform.at.visibility
-    from maya_brew.attributes.node_attribute import Attribute
 
     assert isinstance(attr, Attribute)
     assert "visibility" in str(attr)
@@ -88,7 +91,6 @@ def test_node_at_on_dagnode(test_cube):
 
     dag_node = DagNode(test_cube)
     attr = dag_node.at.visibility
-    from maya_brew.attributes.node_attribute import Attribute
 
     assert isinstance(attr, Attribute)
     assert "visibility" in str(attr)
@@ -101,7 +103,6 @@ def test_node_at_on_transform():
     name = "test_transform"
     transform = Transform.create(name)
     attr = transform.at.visibility
-    from maya_brew.attributes.node_attribute import Attribute
 
     assert isinstance(attr, Attribute)
     assert "visibility" in str(attr)
@@ -109,11 +110,9 @@ def test_node_at_on_transform():
 
 
 def test_list_attributes_type_filter(brew_transform):
-    from maya_brew.attributes.node_attribute import BoolAttribute, FloatAttribute
+    distance_attrs = brew_transform.list_attributes(attr_type=UnitDistanceAttribute)
+    assert all(isinstance(a, UnitDistanceAttribute) for a in distance_attrs)
+    assert len(distance_attrs) > 0
 
-    float_attrs = brew_transform.list_attributes(attr_type=FloatAttribute)
-    assert all(isinstance(a, FloatAttribute) for a in float_attrs)
-    assert len(float_attrs) > 0
-
-    bool_attrs = brew_transform.list_attributes(attr_type=BoolAttribute)
-    assert all(isinstance(a, BoolAttribute) for a in bool_attrs)
+    bool_attrs = brew_transform.list_attributes(attr_type=NumericBooleanAttribute)
+    assert all(isinstance(a, NumericBooleanAttribute) for a in bool_attrs)

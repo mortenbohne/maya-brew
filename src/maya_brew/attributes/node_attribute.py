@@ -49,7 +49,7 @@ class Attribute:
                 f"Known types: {sorted(_API_TYPE_SUBCLASS_MAP)}"
             )
 
-        # kNumericAttribute alone cannot distinguish booleans from floating-point types.
+        # kNumericAttribute covers booleans, integers, and floating-point types.
         if api_type == "kNumericAttribute":
             try:
                 numeric_type = OpenMaya2.MFnNumericAttribute(mobj_attr).numericType()
@@ -62,6 +62,12 @@ class Attribute:
                 OpenMaya2.MFnNumericData.kDouble,
             ):
                 subclass = FloatAttribute
+            elif numeric_type in (
+                OpenMaya2.MFnNumericData.kByte,
+                OpenMaya2.MFnNumericData.kShort,
+                OpenMaya2.MFnNumericData.kInt,
+            ):
+                subclass = IntAttribute
 
         # Refine kTypedAttribute: check the actual data type to pick the right subclass.
         if api_type == "kTypedAttribute":
@@ -481,6 +487,11 @@ class _AttributeWithCreatedChildren(Attribute):
 class FloatAttribute(_NumericAttribute):
     _getter_type = "asDouble"
     _creator_type = "double"
+
+
+class IntAttribute(_NumericAttribute):
+    _getter_type = "asInt"
+    _creator_type = "long"
 
 
 class BoolAttribute(_Attribute):
