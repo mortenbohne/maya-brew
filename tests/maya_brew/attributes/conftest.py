@@ -89,6 +89,7 @@ def temporary_attribute_snapshot(tmp_path, temporary_package_loader):
 
 @pytest.fixture
 def patched_attribute_snapshot(temporary_attribute_snapshot, monkeypatch):
+    from maya_brew.attributes import casting
     from maya_brew.attributes._foundation import attribute_registry
 
     root, snapshot = temporary_attribute_snapshot
@@ -97,5 +98,6 @@ def patched_attribute_snapshot(temporary_attribute_snapshot, monkeypatch):
         attribute_registry.generated_package_name.__name__,
         lambda: root.__name__,
     )
+    monkeypatch.setattr(casting, "_REGISTRY", attribute_registry.AttributeRegistry())
     return snapshot
 
