@@ -1,11 +1,7 @@
 from typing import TYPE_CHECKING, Any, Callable, ClassVar, Self, TypeVar, overload
 
 from ... import OpenMaya2, _maya_cmds
-from ...exceptions import (
-    AbstractNodeCreationError,
-    MayaBrewAttributeError,
-    NodeException,
-)
+from ...exceptions import AbstractNodeCreationError, NodeException
 from ...log import get_logger
 from .. import casting
 
@@ -145,21 +141,10 @@ class AttributeAccessor:
     def __init__(self, node: Node):
         self._node = node
 
-    def __getattr__(self, attr_name: str):
+    def __getattr__(self, attr_name: str) -> "Attribute":
         from ...attributes import cast as cast_attribute
 
-        try:
-            return cast_attribute(f"{self._node}.{attr_name}")
-        except (
-            ValueError,
-            RuntimeError,
-            NotImplementedError,
-            AttributeError,
-            TypeError,
-        ) as e:
-            raise MayaBrewAttributeError(
-                f"Failed to access attribute '{attr_name}' on node '{self._node}'"
-            ) from e
+        return cast_attribute(f"{self._node}.{attr_name}")
 
 
 def get_bases(class_name: str, parent: type[Node]) -> tuple[type[Node], ...]:

@@ -55,16 +55,9 @@ class Attribute:
         force: bool = False,
         next_available: bool = False,
     ) -> None:
-        if isinstance(destination, Attribute):
-            destination_name = destination.name()
-        else:
-            from ..casting import cast
-
-            destination_name = cast(destination).name()
-
         _maya_cmds.connectAttr(
             self.name(),
-            destination_name,
+            destination if isinstance(destination, str) else destination.name(),
             force=force,
             nextAvailable=next_available,
         )
@@ -75,16 +68,9 @@ class Attribute:
         *,
         next_available: bool = False,
     ) -> None:
-        if isinstance(destination, Attribute):
-            destination_name = destination.name()
-        else:
-            from ..casting import cast
-
-            destination_name = cast(destination).name()
-
         _maya_cmds.disconnectAttr(
             self.name(),
-            destination_name,
+            destination if isinstance(destination, str) else destination.name(),
             nextAvailable=next_available,
         )
 

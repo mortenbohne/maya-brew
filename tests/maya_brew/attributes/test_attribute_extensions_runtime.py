@@ -196,3 +196,31 @@ def test_set_is_undoable(undo_targets, case):
     assert after != before
     assert undone == before
     assert attribute.get() == after
+
+
+@pytest.fixture
+def message_pair():
+    source = cmds.createNode("network", name="message_source")
+    destination = cmds.createNode("network", name="message_destination")
+    cmds.addAttr(source, longName="messageOut", attributeType="message")
+    cmds.addAttr(destination, longName="messageIn", attributeType="message")
+    return f"{source}.messageOut", f"{destination}.messageIn"
+
+
+@pytest.mark.parametrize("destination_kind", ["attribute", "plug", "path"])
+def test_connect_and_disconnect_accept_destination_kinds(message_pair, destination_kind):
+    from maya_brew.attributes import cast
+
+    source_path, destination_path = message_pair
+    destination = {
+        "attribute": lambda: cast(destination_path),
+        "plug": lambda: cast(destination_path).plug,
+        "path": lambda: destination_path,
+    }[destination_kind]()
+    source = cast(source_path)
+
+    source.connect(destination)
+    assert cmds.isConnected(source_path, destination_path)
+
+    source.disconnect(destination)
+    assert not cmds.isConnected(source_path, destination_path)

@@ -93,22 +93,7 @@ def _node_target_names(
 
 
 def _attribute_target_names(args: Sequence[AttributeTarget]) -> list[str]:
-    targets: list[str] = []
-    for target in args:
-        if isinstance(target, str):
-            targets.append(target)
-            continue
-        if isinstance(target, OpenMaya2.MPlug):
-            targets.append(target.name())
-            continue
-        name = getattr(target, "name", None)
-        if callable(name):
-            resolved = name()
-            if isinstance(resolved, str):
-                targets.append(resolved)
-                continue
-        targets.append(str(target))
-    return targets
+    return [target if isinstance(target, str) else target.name() for target in args]
 
 
 def _normalize_node_flag_value(value: Any) -> Any:
