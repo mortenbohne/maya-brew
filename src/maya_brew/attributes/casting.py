@@ -3,7 +3,6 @@ from ._foundation.attribute_extensions import Attribute
 from ._foundation.attribute_registry import AttributeRegistry
 from ._foundation.native_attribute_hierarchy import query_attribute_type
 
-
 _REGISTRY = AttributeRegistry()
 
 

@@ -88,7 +88,10 @@ def test_handwritten_extension_is_used_by_runtime_and_stub(
             return cmds.getAttr(self.name())
 
     monkeypatch.setattr(
-        attribute_extensions, "NumericFloatAttribute", NumericFloatAttribute, raising=False
+        attribute_extensions,
+        "NumericFloatAttribute",
+        NumericFloatAttribute,
+        raising=False,
     )
     classes, type_classes, artifacts = load_generated_attributes()
 

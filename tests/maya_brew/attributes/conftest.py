@@ -100,4 +100,3 @@ def patched_attribute_snapshot(temporary_attribute_snapshot, monkeypatch):
     )
     monkeypatch.setattr(casting, "_REGISTRY", attribute_registry.AttributeRegistry())
     return snapshot
-

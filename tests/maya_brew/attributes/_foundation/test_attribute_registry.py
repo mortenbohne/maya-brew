@@ -27,7 +27,10 @@ def registry_target(registry, patched_attribute_snapshot, non_dag_plug):
 
 
 def test_registry_loads_native_snapshot_classes(patched_attribute_snapshot, registry):
-    for attribute_type, expected_class in patched_attribute_snapshot.TYPE_CLASSES.items():
+    for (
+        attribute_type,
+        expected_class,
+    ) in patched_attribute_snapshot.TYPE_CLASSES.items():
         assert registry.get_class(attribute_type) is expected_class
         assert registry.get_class(attribute_type) is expected_class
 
@@ -38,7 +41,10 @@ def test_registry_class_wraps_native_plug(
     wrapper = registry_target["registry"].get_class(registry_target["attribute_type"])
     attribute = wrapper(non_dag_plug)
 
-    assert type(attribute) is patched_attribute_snapshot.TYPE_CLASSES[registry_target["attribute_type"]]
+    assert (
+        type(attribute)
+        is patched_attribute_snapshot.TYPE_CLASSES[registry_target["attribute_type"]]
+    )
     assert attribute._attribute_type == registry_target["attribute_type"]
     assert attribute.plug.name() == non_dag_plug.name()
     assert str(attribute) == non_dag_plug.name()
@@ -74,7 +80,10 @@ def test_registry_caches_class_lookup_per_instance(registry_target, monkeypatch)
     expected = registry_target["registry"].get_class(registry_target["attribute_type"])
     monkeypatch.setattr(registry_target["registry"], "_type_classes", {})
 
-    assert registry_target["registry"].get_class(registry_target["attribute_type"]) is expected
+    assert (
+        registry_target["registry"].get_class(registry_target["attribute_type"])
+        is expected
+    )
 
 
 def test_registry_imports_snapshot_once_per_instance(non_dag_plug, monkeypatch):

@@ -208,5 +208,3 @@ def get_bases(class_name: str, parent: type[Attribute]) -> tuple[type[Attribute]
     if issubclass(parent, extension):
         return (parent,)
     return (extension, parent)
-
-

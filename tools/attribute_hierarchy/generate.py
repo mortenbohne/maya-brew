@@ -110,5 +110,3 @@ def write_attribute_snapshot(
     destination.mkdir(parents=True, exist_ok=True)
     for filename, content in artifacts.items():
         (destination / filename).write_text(content, encoding="utf-8", newline="\n")
-
-

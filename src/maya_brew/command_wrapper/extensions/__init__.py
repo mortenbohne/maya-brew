@@ -19,9 +19,9 @@ from .ik_handle_display_scale import ikHandleDisplayScale as ikHandleDisplayScal
 from .ik_solver import ikSolver as ikSolver
 from .ik_system_info import ikSystemInfo as ikSystemInfo
 from .insert_joint import insertJoint as insertJoint
+from .is_connected import isConnected as isConnected
 from .joint import joint as joint
 from .joint_display_scale import jointDisplayScale as jointDisplayScale
-from .is_connected import isConnected as isConnected
 from .lattice import lattice as lattice
 from .ls import ls as ls
 from .mirror_joint import mirrorJoint as mirrorJoint

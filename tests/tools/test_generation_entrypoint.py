@@ -60,4 +60,3 @@ def test_entrypoint_writes_nodes_commands_and_attributes(generated_destinations)
     snapshot = generated_destinations["attributes"] / f"maya_{version}"
     for filename, content in expected_attributes.items():
         assert (snapshot / filename).read_bytes() == content.encode("utf-8")
-

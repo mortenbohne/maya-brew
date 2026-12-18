@@ -41,7 +41,9 @@ def generate() -> None:
     nodes = discover_node_types()
     version = cmds.about(majorVersion=True)
     package_name = snapshot_package_name(version)
-    destination = Path(cast(str, _generated.__file__)).parent / package_name.rpartition(".")[2]
+    destination = (
+        Path(cast(str, _generated.__file__)).parent / package_name.rpartition(".")[2]
+    )
     destination.mkdir(exist_ok=True)
     for filename, content in generate_node_files(nodes).items():
         (destination / filename).write_text(content, encoding="utf-8", newline="\n")

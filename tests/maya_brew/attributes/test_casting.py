@@ -1,6 +1,8 @@
 import pytest
 from maya_brew import OpenMaya2
-from maya_brew.attributes._foundation.native_attribute_hierarchy import query_attribute_type
+from maya_brew.attributes._foundation.native_attribute_hierarchy import (
+    query_attribute_type,
+)
 
 
 @pytest.mark.parametrize("input_kind", ["path", "plug"])
@@ -15,7 +17,9 @@ def test_cast_returns_snapshot_classes(
 
         attribute = cast(target)
 
-        assert type(attribute) is patched_attribute_snapshot.TYPE_CLASSES[attribute_type]
+        assert (
+            type(attribute) is patched_attribute_snapshot.TYPE_CLASSES[attribute_type]
+        )
         assert attribute._attribute_type == attribute_type
         assert isinstance(attribute.plug, OpenMaya2.MPlug)
         assert attribute.name() == plug.name()

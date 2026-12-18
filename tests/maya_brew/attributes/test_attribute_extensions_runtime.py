@@ -49,4 +49,3 @@ def test_cast_connect_disconnect_and_array_element():
     element.set(9.5)
     assert element.name().endswith("multiDouble[3]")
     assert cmds.getAttr(element.name()) == 9.5
-

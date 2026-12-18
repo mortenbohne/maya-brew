@@ -7,4 +7,3 @@ from ..extension_utils import AttributeTarget, _attribute_target_names, _call_co
 def disconnectAttr(*args: AttributeTarget, **kwargs: Any) -> None:
     targets = _attribute_target_names(args)
     _call_command("disconnectAttr", _maya_cmds.disconnectAttr, targets, kwargs)
-

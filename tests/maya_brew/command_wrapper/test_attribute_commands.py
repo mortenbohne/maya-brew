@@ -1,5 +1,4 @@
 import maya.cmds as maya_cmds
-
 from maya_brew.attributes import cast
 
 
@@ -19,4 +18,3 @@ def test_attribute_connection_commands_accept_casted_attributes():
 
     disconnectAttr(source, destination)
     assert not isConnected(source, destination)
-

@@ -9,13 +9,14 @@ from maya_brew.command_wrapper import (
     connectJoint,
     createNode,
     cylinder,
-    disconnectAttr,
     directionalLight,
+    disconnectAttr,
     ikHandle,
     ikHandleDisplayScale,
     ikSolver,
     ikSystemInfo,
     insertJoint,
+    isConnected,
     joint,
     jointDisplayScale,
     ls,
@@ -40,7 +41,6 @@ from maya_brew.command_wrapper import (
     removeJoint,
     spaceLocator,
     sphere,
-    isConnected,
     spotLight,
     torus,
 )
@@ -945,11 +945,15 @@ def check_attribute_command_types(mode: bool) -> None:
     assert_type(connectAttr(source, destination, rd=destination), None)
 
     assert_type(disconnectAttr(source, destination), None)
-    assert_type(disconnectAttr(custom_source, custom_destination, nextAvailable=mode), None)
+    assert_type(
+        disconnectAttr(custom_source, custom_destination, nextAvailable=mode), None
+    )
     assert_type(disconnectAttr(source, destination, na=mode), None)
 
     assert_type(isConnected(source, destination), bool)
-    assert_type(isConnected(custom_source, custom_destination, ignoreUnitConversion=mode), bool)
+    assert_type(
+        isConnected(custom_source, custom_destination, ignoreUnitConversion=mode), bool
+    )
     assert_type(isConnected(source, destination, iuc=mode), bool)
 
     connectAttr(1, destination)  # type: ignore[arg-type]

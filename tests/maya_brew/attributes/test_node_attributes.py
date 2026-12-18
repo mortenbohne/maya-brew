@@ -96,7 +96,9 @@ def test_connect_and_disconnect_are_undoable(brew_transform, test_cube):
     destination = Attribute(f"{test_cube}.translateY")
 
     source.connect(destination)
-    assert cmds.listConnections(destination.name(), source=True, plugs=True) == [source.name()]
+    assert cmds.listConnections(destination.name(), source=True, plugs=True) == [
+        source.name()
+    ]
 
     source.disconnect(destination)
     assert not cmds.listConnections(destination.name(), source=True, plugs=True)
@@ -104,7 +106,9 @@ def test_connect_and_disconnect_are_undoable(brew_transform, test_cube):
 
 def test_string_attribute_factory_dispatch(brew_transform):
     path = f"{brew_transform.node_path}.my_string_attr"
-    created_attr = StringAttribute.create(node_name=brew_transform.node_path, attr_name="my_string_attr")
+    created_attr = StringAttribute.create(
+        node_name=brew_transform.node_path, attr_name="my_string_attr"
+    )
     created_attr.set("hello")
 
     cast_attr = Attribute(path)
@@ -132,7 +136,9 @@ def test_attribute_creation_smoke(brew_transform):
         created_attr.set(value)
         assert created_attr.get() == value
         created_attr.delete()
-        assert not cmds.attributeQuery(attr_name, node=brew_transform.node_path, exists=True)
+        assert not cmds.attributeQuery(
+            attr_name, node=brew_transform.node_path, exists=True
+        )
 
 
 def test_is_readable(brew_transform):

@@ -117,7 +117,9 @@ def test_generated_classes_preserve_native_identity(
                 assert getattr(classes, name) is wrapper
 
 
-def test_snapshot_writer_writes_versioned_artifacts(native_inventory, snapshot_destination):
+def test_snapshot_writer_writes_versioned_artifacts(
+    native_inventory, snapshot_destination
+):
     from tools.attribute_hierarchy import generate
 
     families, subtypes = native_inventory
@@ -134,7 +136,9 @@ def test_snapshot_writer_writes_versioned_artifacts(native_inventory, snapshot_d
         assert {path.name for path in destination_root.iterdir()} == {f"maya_{version}"}
         assert {path.name for path in snapshot_directory.iterdir()} == expected.keys()
         for filename, content in expected.items():
-            assert (snapshot_directory / filename).read_bytes() == content.encode("utf-8")
+            assert (snapshot_directory / filename).read_bytes() == content.encode(
+                "utf-8"
+            )
 
 
 def test_written_snapshot_imports_with_native_type_lookup(
@@ -161,5 +165,3 @@ def test_written_snapshot_imports_with_native_type_lookup(
     float_type = AttributeType("MFnNumericAttribute", OpenMaya2.MFnNumericData.kFloat)
     assert constants.TYPE_CLASSES[float_type] is classes.NumericFloatAttribute
     assert classes.NumericIntAttribute is classes.NumericLongAttribute
-
-
