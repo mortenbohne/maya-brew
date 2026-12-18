@@ -1,4 +1,8 @@
+from collections.abc import Sequence
+from typing import Any
+
 from ... import OpenMaya2, _maya_cmds
+from ...exceptions import MayaBrewAttributeError
 
 
 class Attribute:
@@ -27,11 +31,14 @@ class Attribute:
     def __str__(self) -> str:
         return self.name()
 
-    def get(self):
+    def get(self) -> Any:
         return _maya_cmds.getAttr(self.name())
 
-    def set(self, *args, **kwargs) -> None:
-        _maya_cmds.setAttr(self.name(), *args, **kwargs)
+    def set(self, value: Any) -> None:
+        self._set_native(value)
+
+    def _set_native(self, *values: Any, **flags: Any) -> None:
+        _maya_cmds.setAttr(self.name(), *values, **flags)
 
     def connect(
         self,
@@ -88,8 +95,7 @@ class Attribute:
 
 
 class NumericAttribute(Attribute):
-    def set(self, value: float | int) -> None:
-        super().set(value)
+    pass
 
 
 class NumericBooleanAttribute(NumericAttribute):
@@ -97,67 +103,150 @@ class NumericBooleanAttribute(NumericAttribute):
         return self.plug.asBool()
 
     def set(self, value: bool) -> None:
-        super().set(value)
+        self._set_native(value)
 
 
 class NumericByteAttribute(NumericAttribute):
     def get(self) -> int:
         return self.plug.asInt()
 
+    def set(self, value: int) -> None:
+        self._set_native(value)
+
 
 class NumericCharAttribute(NumericAttribute):
     def get(self) -> int:
         return self.plug.asInt()
+
+    def set(self, value: int) -> None:
+        self._set_native(value)
 
 
 class NumericShortAttribute(NumericAttribute):
     def get(self) -> int:
         return self.plug.asInt()
 
+    def set(self, value: int) -> None:
+        self._set_native(value)
+
 
 class NumericIntAttribute(NumericAttribute):
     def get(self) -> int:
         return self.plug.asInt()
+
+    def set(self, value: int) -> None:
+        self._set_native(value)
 
 
 class NumericInt64Attribute(NumericAttribute):
     def get(self) -> int:
         return self.plug.asInt64()
 
+    def set(self, value: int) -> None:
+        self._set_native(value)
+
 
 class NumericFloatAttribute(NumericAttribute):
     def get(self) -> float:
         return self.plug.asFloat()
+
+    def set(self, value: float) -> None:
+        self._set_native(value)
 
 
 class NumericDoubleAttribute(NumericAttribute):
     def get(self) -> float:
         return self.plug.asDouble()
 
+    def set(self, value: float) -> None:
+        self._set_native(value)
 
-class Numeric2FloatAttribute(NumericAttribute):
+
+class _NumericCompoundAttribute(NumericAttribute):
+    def _numeric_data(self) -> tuple[Any, ...]:
+        # Reading the data object keeps int compounds as ints; child plugs read as doubles.
+        return tuple(OpenMaya2.MFnNumericData(self.plug.asMObject()).getData())
+
+
+class Numeric2ShortAttribute(_NumericCompoundAttribute):
+    def get(self) -> tuple[int, int]:
+        x, y = self._numeric_data()
+        return x, y
+
+    def set(self, value: tuple[int, int]) -> None:
+        self._set_native(*value)
+
+
+class Numeric3ShortAttribute(_NumericCompoundAttribute):
+    def get(self) -> tuple[int, int, int]:
+        x, y, z = self._numeric_data()
+        return x, y, z
+
+    def set(self, value: tuple[int, int, int]) -> None:
+        self._set_native(*value)
+
+
+class Numeric2IntAttribute(_NumericCompoundAttribute):
+    def get(self) -> tuple[int, int]:
+        x, y = self._numeric_data()
+        return x, y
+
+    def set(self, value: tuple[int, int]) -> None:
+        self._set_native(*value)
+
+
+class Numeric3IntAttribute(_NumericCompoundAttribute):
+    def get(self) -> tuple[int, int, int]:
+        x, y, z = self._numeric_data()
+        return x, y, z
+
+    def set(self, value: tuple[int, int, int]) -> None:
+        self._set_native(*value)
+
+
+class Numeric2FloatAttribute(_NumericCompoundAttribute):
+    def get(self) -> tuple[float, float]:
+        x, y = self._numeric_data()
+        return x, y
+
     def set(self, value: tuple[float, float]) -> None:
-        super().set(*value, type="float2")
+        self._set_native(*value)
 
 
-class Numeric3FloatAttribute(NumericAttribute):
+class Numeric3FloatAttribute(_NumericCompoundAttribute):
+    def get(self) -> tuple[float, float, float]:
+        x, y, z = self._numeric_data()
+        return x, y, z
+
     def set(self, value: tuple[float, float, float]) -> None:
-        super().set(*value, type="float3")
+        self._set_native(*value)
 
 
-class Numeric2DoubleAttribute(NumericAttribute):
+class Numeric2DoubleAttribute(_NumericCompoundAttribute):
+    def get(self) -> tuple[float, float]:
+        x, y = self._numeric_data()
+        return x, y
+
     def set(self, value: tuple[float, float]) -> None:
-        super().set(*value, type="double2")
+        self._set_native(*value)
 
 
-class Numeric3DoubleAttribute(NumericAttribute):
+class Numeric3DoubleAttribute(_NumericCompoundAttribute):
+    def get(self) -> tuple[float, float, float]:
+        x, y, z = self._numeric_data()
+        return x, y, z
+
     def set(self, value: tuple[float, float, float]) -> None:
-        super().set(*value, type="double3")
+        self._set_native(*value)
 
 
-class Numeric4DoubleAttribute(NumericAttribute):
+class Numeric4DoubleAttribute(_NumericCompoundAttribute):
+    def get(self) -> tuple[float, float, float, float]:
+        x, y, z, w = self._numeric_data()
+        return x, y, z, w
+
     def set(self, value: tuple[float, float, float, float]) -> None:
-        super().set(*value, type="double4")
+        self._set_native(*value)
 
 
 class UnitAttribute(Attribute):
@@ -165,7 +254,7 @@ class UnitAttribute(Attribute):
         return _maya_cmds.getAttr(self.name())
 
     def set(self, value: float) -> None:
-        super().set(value)
+        self._set_native(value)
 
 
 class UnitAngleAttribute(UnitAttribute):
@@ -185,7 +274,7 @@ class EnumAttribute(Attribute):
         return self.plug.asInt()
 
     def set(self, value: int) -> None:
-        super().set(value)
+        self._set_native(value)
 
 
 class TypedStringAttribute(Attribute):
@@ -193,12 +282,29 @@ class TypedStringAttribute(Attribute):
         return self.plug.asString()
 
     def set(self, value: str) -> None:
-        super().set(value, type="string")
+        self._set_native(value, type="string")
 
 
-class MatrixAttribute(Attribute):
-    def set(self, value: tuple[float, ...]) -> None:
-        super().set(*value, type="matrix")
+class _MatrixValueAttribute(Attribute):
+    def get(self) -> OpenMaya2.MMatrix:
+        try:
+            return OpenMaya2.MFnMatrixData(self.plug.asMObject()).matrix()
+        except RuntimeError as e:
+            # Typed matrix attributes hold no data object until they are first set.
+            raise MayaBrewAttributeError(
+                f"Attribute '{self.name()}' holds no matrix data: {e}"
+            ) from e
+
+    def set(self, value: OpenMaya2.MMatrix | Sequence[float]) -> None:
+        self._set_native(*value, type="matrix")
+
+
+class MatrixAttribute(_MatrixValueAttribute):
+    pass
+
+
+class TypedMatrixAttribute(_MatrixValueAttribute):
+    pass
 
 
 def get_bases(class_name: str, parent: type[Attribute]) -> tuple[type[Attribute], ...]:
