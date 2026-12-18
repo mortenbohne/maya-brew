@@ -1,9 +1,12 @@
 from collections.abc import Sequence
-from typing import Any
+from typing import TYPE_CHECKING, Any, NoReturn
 
 from ... import OpenMaya2, _maya_cmds
 from ...datatypes import Matrix, Vector
 from ...exceptions import MayaBrewAttributeError
+
+if TYPE_CHECKING:
+    from ...nodes._foundation.node_extensions import Node
 
 
 class Attribute:
@@ -89,6 +92,17 @@ class Attribute:
 
     def delete(self) -> None:
         _maya_cmds.deleteAttr(self.name())
+
+    def node(self) -> "Node":
+        from ...nodes.casting import cast
+
+        owner = self.plug.node()
+        if owner.hasFn(OpenMaya2.MFn.kDagNode):
+            return cast(OpenMaya2.MFnDagNode(owner).fullPathName())
+        return cast(OpenMaya2.MFnDependencyNode(owner).name())
+
+    def is_readable(self) -> bool:
+        return OpenMaya2.MFnAttribute(self.plug.attribute()).readable
 
 
 class NumericAttribute(Attribute):
@@ -280,6 +294,18 @@ class TypedStringAttribute(Attribute):
 
     def set(self, value: str) -> None:
         self._set_native(value, type="string")
+
+
+class MessageAttribute(Attribute):
+    def get(self) -> NoReturn:
+        raise MayaBrewAttributeError(
+            f"Message attribute '{self.name()}' holds no value; connect it instead."
+        )
+
+    def set(self, value: Any) -> NoReturn:
+        raise MayaBrewAttributeError(
+            f"Message attribute '{self.name()}' holds no value; connect it instead."
+        )
 
 
 class _MatrixValueAttribute(Attribute):

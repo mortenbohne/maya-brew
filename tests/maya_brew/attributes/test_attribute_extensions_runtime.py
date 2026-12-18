@@ -308,3 +308,34 @@ def test_matrix_attribute_returns_matrix(matrix_node):
     from maya_brew.datatypes import Matrix
 
     assert isinstance(cast(f"{matrix_node}.numericMatrix").get(), Matrix)
+
+
+@pytest.mark.parametrize("operation", ["get", "set"])
+def test_message_attribute_holds_no_value(message_pair, operation):
+    from maya_brew.attributes import cast
+    from maya_brew.exceptions import MayaBrewAttributeError
+
+    source_path, _ = message_pair
+    message = cast(source_path)
+    call = message.get if operation == "get" else lambda: message.set(1)
+
+    with pytest.raises(MayaBrewAttributeError, match="holds no value"):
+        call()
+
+
+def test_connect_force_replaces_existing_connection(cube):
+    from maya_brew.attributes import cast
+
+    target = cmds.polyCube(name="force_target")[0]
+    first = cast(f"{cube}.translateX")
+    second = cast(f"{cube}.translateY")
+    destination = cast(f"{target}.translateY")
+    first.connect(destination)
+
+    with pytest.raises(RuntimeError, match="already has an incoming connection"):
+        second.connect(destination)
+    second.connect(destination, force=True)
+
+    assert cmds.listConnections(destination.name(), source=True, plugs=True) == [
+        second.name()
+    ]
