@@ -76,3 +76,29 @@ def check_datatypes(matrix: Matrix, vector: Vector) -> None:
     assert_type(matrix == (1.0,) * 16, bool)
     assert_type(vector != (1.0, 2.0, 3.0), bool)
     assert_type(Matrix(matrix * matrix), Matrix)
+
+
+def check_creation(node: Node) -> None:
+    from maya_brew.attributes import creation
+    from maya_brew.attributes.attribute_types import (
+        MessageAttribute,
+        NumericIntAttribute,
+    )
+
+    assert_type(creation.add_bool(node, "b"), NumericBooleanAttribute)
+    assert_type(creation.add_int("n", "i", min_value=0), NumericIntAttribute)
+    assert_type(creation.add_float(node, "f", keyable=True), NumericDoubleAttribute)
+    assert_type(creation.add_vector(node, "v"), Numeric3DoubleAttribute)
+    assert_type(creation.add_string(node, "s"), TypedStringAttribute)
+    assert_type(creation.add_enum(node, "e", ["off", "on"]), EnumAttribute)
+    assert_type(creation.add_matrix(node, "m"), MatrixAttribute)
+    assert_type(creation.add_message(node, "msg"), MessageAttribute)
+
+    creation.add_float(node, "f", keyabel=True)  # type: ignore[call-arg]
+    creation.add_int(node, "i", default_value=1.5)  # type: ignore[arg-type]
+    creation.add_vector(node, "v", default_value=(1.0, 2.0))  # type: ignore[arg-type]
+
+
+def check_ported_methods(plug: OpenMaya2.MPlug) -> None:
+    assert_type(cast(plug).node(), Node)
+    assert_type(cast(plug).is_readable(), bool)
