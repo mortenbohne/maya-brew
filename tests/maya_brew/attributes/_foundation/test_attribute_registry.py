@@ -108,7 +108,11 @@ def snapshotless_registry(temporary_package_loader, monkeypatch):
 
 
 def _class_identity(wrapper):
-    return wrapper.__name__, wrapper._attribute_type, [base.__name__ for base in wrapper.__mro__]
+    return (
+        wrapper.__name__,
+        wrapper._attribute_type,
+        [base.__name__ for base in wrapper.__mro__],
+    )
 
 
 def test_registry_without_snapshot_builds_snapshot_equivalent_classes(
@@ -117,7 +121,10 @@ def test_registry_without_snapshot_builds_snapshot_equivalent_classes(
     runtime_classes = snapshotless_registry._type_classes
 
     assert runtime_classes.keys() == patched_attribute_snapshot.TYPE_CLASSES.keys()
-    for attribute_type, snapshot_class in patched_attribute_snapshot.TYPE_CLASSES.items():
+    for (
+        attribute_type,
+        snapshot_class,
+    ) in patched_attribute_snapshot.TYPE_CLASSES.items():
         assert _class_identity(runtime_classes[attribute_type]) == _class_identity(
             snapshot_class
         )
@@ -144,7 +151,9 @@ def test_registry_reraises_broken_snapshot_import(tmp_path, monkeypatch):
     snapshot.mkdir(parents=True)
     (snapshot / "constants.py").write_text("import brew_module_that_does_not_exist\n")
     monkeypatch.syspath_prepend(str(tmp_path))
-    monkeypatch.setattr(attribute_registry, "generated_package_name", lambda: package_name)
+    monkeypatch.setattr(
+        attribute_registry, "generated_package_name", lambda: package_name
+    )
 
     with pytest.raises(ModuleNotFoundError, match="brew_module_that_does_not_exist"):
         attribute_registry.AttributeRegistry()

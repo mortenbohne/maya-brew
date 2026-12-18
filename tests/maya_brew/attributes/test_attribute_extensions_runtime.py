@@ -208,7 +208,9 @@ def message_pair():
 
 
 @pytest.mark.parametrize("destination_kind", ["attribute", "plug", "path"])
-def test_connect_and_disconnect_accept_destination_kinds(message_pair, destination_kind):
+def test_connect_and_disconnect_accept_destination_kinds(
+    message_pair, destination_kind
+):
     from maya_brew.attributes import cast
 
     source_path, destination_path = message_pair

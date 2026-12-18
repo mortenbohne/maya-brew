@@ -27,7 +27,9 @@ class Attribute:
                 fn_dep = OpenMaya2.MFnDependencyNode(selection.getDependNode(0))
                 plug = fn_dep.findPlug(attribute_path, False)
         except RuntimeError as e:
-            raise MayaBrewAttributeError(f"Cannot resolve attribute {path!r}: {e}") from e
+            raise MayaBrewAttributeError(
+                f"Cannot resolve attribute {path!r}: {e}"
+            ) from e
         # Selecting a dependency node name yields a null plug instead of raising.
         if plug.isNull:
             raise MayaBrewAttributeError(f"{path!r} is not an attribute path")
