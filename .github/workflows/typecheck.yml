@@ -1,0 +1,47 @@
+---
+# Runs mypy over the attribute package and its typing tests. Scoped to code that
+# type-checks cleanly today; widen it as other packages are brought in line.
+
+name: Type Check
+
+on:
+  workflow_dispatch:
+  pull_request:
+  push:
+    branches:
+      - develop
+
+permissions:
+  contents: read
+
+jobs:
+  mypy:
+    name: mypy
+    runs-on: ubuntu-latest
+    steps:
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.11"
+      - name: Checkout Code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Cache Python dependencies
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            .venv
+          key: ${{ runner.os }}-uv-venv-${{ hashFiles('pyproject.toml', 'uv.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-uv-venv-
+      - name: Install uv
+        run: pip install uv
+      - name: Sync dependencies
+        run: uv sync --locked --extra dev
+      - name: Run mypy
+        # node_attribute.py is the legacy hierarchy, removed in #61.
+        run: >
+          uv run --with mypy==2.5.0 mypy --warn-unused-ignores
+          --exclude 'node_attribute\.py$'
+          tests/typing/attributes.py src/maya_brew/attributes
