@@ -3,6 +3,7 @@ from .blend_shape import blendShape as blendShape
 from .circle import circle as circle
 from .cluster import cluster as cluster
 from .cone import cone as cone
+from .connect_attr import connectAttr as connectAttr
 from .connect_joint import connectJoint as connectJoint
 from .create_jiggle_deformer import CreateJiggleDeformer as CreateJiggleDeformer
 from .create_node import createNode as createNode
@@ -11,12 +12,14 @@ from .cylinder import cylinder as cylinder
 from .deformer import deformer as deformer
 from .delta_mush import deltaMush as deltaMush
 from .directional_light import directionalLight as directionalLight
+from .disconnect_attr import disconnectAttr as disconnectAttr
 from .flexor import flexor as flexor
 from .ik_handle import ikHandle as ikHandle
 from .ik_handle_display_scale import ikHandleDisplayScale as ikHandleDisplayScale
 from .ik_solver import ikSolver as ikSolver
 from .ik_system_info import ikSystemInfo as ikSystemInfo
 from .insert_joint import insertJoint as insertJoint
+from .is_connected import isConnected as isConnected
 from .joint import joint as joint
 from .joint_display_scale import jointDisplayScale as jointDisplayScale
 from .lattice import lattice as lattice
@@ -59,6 +62,7 @@ __all__ = [
     "cluster",
     "circle",
     "cone",
+    "connectAttr",
     "connectJoint",
     "CreateJiggleDeformer",
     "createNode",
@@ -67,6 +71,7 @@ __all__ = [
     "deltaMush",
     "deformer",
     "directionalLight",
+    "disconnectAttr",
     "flexor",
     "ikHandle",
     "ikHandleDisplayScale",
@@ -75,6 +80,7 @@ __all__ = [
     "insertJoint",
     "joint",
     "jointDisplayScale",
+    "isConnected",
     "lattice",
     "ls",
     "mirrorJoint",

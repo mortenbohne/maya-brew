@@ -1,12 +1,20 @@
 from collections.abc import Callable, Sequence
-from typing import Any, TypeVar
+from typing import Any, Protocol, TypeAlias, TypeVar
 
+from .. import OpenMaya2
 from ..exceptions import NodeException
 from ..nodes._foundation.node_extensions import Node
 from ..nodes.casting import cast
 from ..nodes.node_state import NodeState
 
 T = TypeVar("T", bound=Node)
+
+
+class SupportsAttributeName(Protocol):
+    def name(self) -> str: ...
+
+
+AttributeTarget: TypeAlias = str | OpenMaya2.MPlug | SupportsAttributeName
 
 
 def _call_command(
@@ -82,6 +90,10 @@ def _node_target_names(
         for target in argument:
             targets.append(str(target) if isinstance(target, Node) else target)
     return targets
+
+
+def _attribute_target_names(args: Sequence[AttributeTarget]) -> list[str]:
+    return [target if isinstance(target, str) else target.name() for target in args]
 
 
 def _normalize_node_flag_value(value: Any) -> Any:

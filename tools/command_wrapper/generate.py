@@ -286,7 +286,10 @@ def generate_command_files(
         HEADER,
         "from collections.abc import Sequence\n",
         "from typing import Any\n",
-        f"from {extension_utils.__name__} import UNSET, {extension_utils.Unset.__name__}\n",
+        (
+            f"from {extension_utils.__name__} import "
+            f"AttributeTarget, UNSET, {extension_utils.Unset.__name__}\n"
+        ),
         f"from {extensions.__name__.rpartition('.')[0]} import "
         f"{extensions.__name__.rpartition('.')[2]} as extensions\n",
         f"from {node_extensions.__name__} import {node_class}\n",
@@ -295,6 +298,7 @@ def generate_command_files(
         HEADER,
         "from collections.abc import Sequence\n",
         "from typing import Any, Literal, TypeVar, overload\n\n",
+        f"from {extension_utils.__name__} import AttributeTarget\n",
         f"from {node_extensions.__name__} import {node_class}\n",
         f"from .{CONCRETE_NODES_MODULE} import {CONCRETE_NODE_ALIAS}\n",
         f'\nT = TypeVar("T", bound={CONCRETE_NODE_ALIAS})\n',

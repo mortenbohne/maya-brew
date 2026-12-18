@@ -6,7 +6,7 @@ from ...log import get_logger
 from .. import casting
 
 if TYPE_CHECKING:
-    from ...attributes.node_attribute import Attribute, AttributeAccessor
+    from ...attributes._foundation.attribute_extensions import Attribute
 
 A = TypeVar("A", bound="Attribute")
 logger = get_logger(__name__)
@@ -74,21 +74,19 @@ class Node:
     def list_attributes(
         self, attr_type: "type[A] | None" = None, **kwargs: Any
     ) -> "list[A] | list[Attribute]":
-        from ...attributes.node_attribute import Attribute
+        from ...attributes import cast as cast_attribute
 
         try:
             names = _maya_cmds.listAttr(str(self), **kwargs)
         except RuntimeError as e:
             raise NodeException(f"Cannot list attributes on '{self}': {e}") from e
-        attrs = [Attribute(f"{self}.{name}") for name in names or []]
+        attrs = [cast_attribute(f"{self}.{name}") for name in names or []]
         if attr_type is not None:
             return [attr for attr in attrs if isinstance(attr, attr_type)]
         return attrs
 
     @property
     def at(self) -> "AttributeAccessor":
-        from ...attributes.node_attribute import AttributeAccessor
-
         return AttributeAccessor(self)
 
     def get_depend_node(self) -> OpenMaya2.MObject:
@@ -137,6 +135,16 @@ class Transform(Node):
             kwargs["empty"] = True
             return _maya_cmds.group(**kwargs)
         return super()._create_native(**kwargs)
+
+
+class AttributeAccessor:
+    def __init__(self, node: Node):
+        self._node = node
+
+    def __getattr__(self, attr_name: str) -> "Attribute":
+        from ...attributes import cast as cast_attribute
+
+        return cast_attribute(f"{self._node}.{attr_name}")
 
 
 def get_bases(class_name: str, parent: type[Node]) -> tuple[type[Node], ...]:
