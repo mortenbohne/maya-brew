@@ -74,9 +74,7 @@ from maya_brew.command_wrapper.extensions.texture_deformer import (
     TextureDeformerVectorSpace,
 )
 from maya_brew.command_wrapper.extensions.wrinkle import WrinkleStyle
-from maya_brew.nodes._foundation.node_extensions import Node
-from maya_brew.nodes.node_state import NodeState
-from maya_brew.nodes.node_types import (
+from maya_brew.node_types import (
     AmbientLight,
     BlendShape,
     Cluster,
@@ -123,6 +121,8 @@ from maya_brew.nodes.node_types import (
     Transform,
     Wire,
 )
+from maya_brew.nodes._foundation.node_extensions import Node
+from maya_brew.nodes.node_state import NodeState
 
 
 class CustomJoint(Joint):

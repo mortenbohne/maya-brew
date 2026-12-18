@@ -1,5 +1,5 @@
 from ... import _maya_cmds
-from ...nodes.node_types import PointLight
+from ...node_types import PointLight
 from ..extension_utils import _node_result, mode_node_command
 
 pointLight = mode_node_command(

@@ -1,5 +1,5 @@
 from ... import _maya_cmds
-from ...nodes.node_types import DirectionalLight
+from ...node_types import DirectionalLight
 from ..extension_utils import _node_result, mode_node_command
 
 directionalLight = mode_node_command(

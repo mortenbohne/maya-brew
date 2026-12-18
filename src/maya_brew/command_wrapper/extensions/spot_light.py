@@ -1,5 +1,5 @@
 from ... import _maya_cmds
-from ...nodes.node_types import SpotLight
+from ...node_types import SpotLight
 from ..extension_utils import _node_result, mode_node_command
 
 spotLight = mode_node_command(

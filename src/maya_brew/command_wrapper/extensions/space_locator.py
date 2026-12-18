@@ -3,9 +3,9 @@ from typing import Any
 
 from ... import _maya_cmds
 from ...exceptions import NodeException
+from ...node_types import Transform
 from ...nodes._foundation.node_extensions import Node
 from ...nodes.casting import cast
-from ...nodes.node_types import Transform
 from ..extension_utils import _call_command, _node_target_names
 
 

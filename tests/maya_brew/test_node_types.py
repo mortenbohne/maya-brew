@@ -1,14 +1,10 @@
 import logging
 
 import maya.cmds as cmds
+import maya_brew.node_types
 import maya_brew.nodes.casting
-import maya_brew.nodes.node_types
 import pytest
-from maya_brew.attributes._foundation.attribute_extensions import (
-    Attribute,
-    NumericBooleanAttribute,
-    UnitDistanceAttribute,
-)
+from maya_brew.attributes._foundation.attribute_extensions import Attribute
 from maya_brew.exceptions import MayaBrewAttributeError
 
 
@@ -17,7 +13,7 @@ def test_native_class_exports_are_resolved_by_name(maya_type):
     from maya_brew.nodes._foundation.native_node_hierarchy import python_class_name
     from maya_brew.nodes._foundation.node_registry import registry
 
-    wrapper = getattr(maya_brew.nodes.node_types, python_class_name(maya_type))
+    wrapper = getattr(maya_brew.node_types, python_class_name(maya_type))
     assert wrapper is registry.get_or_create_class(maya_type)
     assert wrapper._maya_type == maya_type
 
@@ -25,13 +21,13 @@ def test_native_class_exports_are_resolved_by_name(maya_type):
 def test_node_export_is_native_not_generic_base():
     from maya_brew.nodes._foundation.node_extensions import Node
 
-    wrapper = maya_brew.nodes.node_types.Node
+    wrapper = maya_brew.node_types.Node
     assert wrapper is not Node
     assert issubclass(wrapper, Node)
 
 
 def test_dag_node_string(test_cube, caplog):
-    dag_node = maya_brew.nodes.node_types.DagNode(test_cube)
+    dag_node = maya_brew.node_types.DagNode(test_cube)
     full_node_path = maya_brew.nodes.casting.get_long_name_from_maya_string(test_cube)
     assert str(dag_node) == full_node_path
     # rename to see warning display correct node path when deleted
@@ -45,12 +41,12 @@ def test_dag_node_string(test_cube, caplog):
 
 
 def test_dag_node_rename(test_cube, caplog):
-    dag_node = maya_brew.nodes.node_types.DagNode(test_cube)
+    dag_node = maya_brew.node_types.DagNode(test_cube)
     new_name = "new_name"
     new_resolved_name = dag_node.rename(new_name)
     assert new_resolved_name == new_name
     another_cube = cmds.polyCube(name="another_cube")[0]
-    another_dag_node = maya_brew.nodes.node_types.DagNode(another_cube)
+    another_dag_node = maya_brew.node_types.DagNode(another_cube)
     another_cube_new_name = another_dag_node.rename(new_name)
     assert another_cube_new_name != new_name
     assert another_cube_new_name == "new_name1"
@@ -61,16 +57,11 @@ def test_dag_node_rename(test_cube, caplog):
 
 def test_Transform_repr():
     name = "hello"
-    dag_node = maya_brew.nodes.node_types.Transform.create(name)
+    dag_node = maya_brew.node_types.Transform.create(name)
     repr = dag_node.__repr__()
     assert name in repr
     assert dag_node.get_full_path() in repr
     assert type(dag_node).__name__ in repr
-
-
-def test_list_attributes(brew_transform):
-    for a in brew_transform.list_attributes():
-        assert isinstance(a, Attribute)
 
 
 def test_node_at_returns_attribute(brew_transform):
@@ -87,7 +78,7 @@ def test_node_at_invalid_attribute_raises(brew_transform):
 
 
 def test_node_at_on_dagnode(test_cube):
-    from maya_brew.nodes.node_types import DagNode
+    from maya_brew.node_types import DagNode
 
     dag_node = DagNode(test_cube)
     attr = dag_node.at.visibility
@@ -98,7 +89,7 @@ def test_node_at_on_dagnode(test_cube):
 
 
 def test_node_at_on_transform():
-    from maya_brew.nodes.node_types import Transform
+    from maya_brew.node_types import Transform
 
     name = "test_transform"
     transform = Transform.create(name)
@@ -107,12 +98,3 @@ def test_node_at_on_transform():
     assert isinstance(attr, Attribute)
     assert "visibility" in str(attr)
     assert transform.node_path in str(attr)
-
-
-def test_list_attributes_type_filter(brew_transform):
-    distance_attrs = brew_transform.list_attributes(attr_type=UnitDistanceAttribute)
-    assert all(isinstance(a, UnitDistanceAttribute) for a in distance_attrs)
-    assert len(distance_attrs) > 0
-
-    bool_attrs = brew_transform.list_attributes(attr_type=NumericBooleanAttribute)
-    assert all(isinstance(a, NumericBooleanAttribute) for a in bool_attrs)

@@ -1,5 +1,5 @@
 from ... import _maya_cmds
-from ...nodes.node_types import IkSolver
+from ...node_types import IkSolver
 from ..extension_utils import _node_result, mode_node_command
 
 ikSolver = mode_node_command(

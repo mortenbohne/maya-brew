@@ -1,11 +1,7 @@
 from typing import Any, NoReturn, assert_type
 
 from maya_brew import OpenMaya2
-from maya_brew.attributes import cast
-from maya_brew.attributes._foundation.attribute_extensions import (
-    Attribute as AttributeBase,
-)
-from maya_brew.attributes.attribute_types import (
+from maya_brew.attribute_types import (
     EnumAttribute,
     MatrixAttribute,
     Numeric2IntAttribute,
@@ -17,6 +13,10 @@ from maya_brew.attributes.attribute_types import (
     TypedMatrixAttribute,
     TypedStringAttribute,
     UnitDistanceAttribute,
+)
+from maya_brew.attributes import cast
+from maya_brew.attributes._foundation.attribute_extensions import (
+    Attribute as AttributeBase,
 )
 from maya_brew.datatypes import Matrix, Vector
 from maya_brew.nodes._foundation.node_extensions import Node
@@ -63,10 +63,19 @@ def check_setters(matrix: OpenMaya2.MMatrix, vector: OpenMaya2.MVector) -> None:
 
 def check_node_entry_points(node: Node) -> None:
     assert_type(node.at.translate, AttributeBase)
-    assert_type(node.list_attributes(), list[AttributeBase])
+    assert_type(node.attributes.list_attr(), list[AttributeBase])
     assert_type(
-        node.list_attributes(Numeric3DoubleAttribute), list[Numeric3DoubleAttribute]
+        node.attributes.list_attr(Numeric3DoubleAttribute),
+        list[Numeric3DoubleAttribute],
     )
+    assert_type(node.attributes("translate"), AttributeBase)
+    assert_type(
+        node.attributes("translate", Numeric3DoubleAttribute), Numeric3DoubleAttribute
+    )
+    assert_type(node.attributes.has_attr("translate"), bool)
+    assert_type(node.attributes.add_float("weight"), NumericDoubleAttribute)
+    assert_type(node.attributes.add_vector("offset"), Numeric3DoubleAttribute)
+    node.attributes.add_float("weight", keyabel=True)  # type: ignore[call-arg]
 
 
 def check_datatypes(matrix: Matrix, vector: Vector) -> None:
@@ -79,11 +88,11 @@ def check_datatypes(matrix: Matrix, vector: Vector) -> None:
 
 
 def check_creation(node: Node) -> None:
-    from maya_brew.attributes import creation
-    from maya_brew.attributes.attribute_types import (
+    from maya_brew.attribute_types import (
         MessageAttribute,
         NumericIntAttribute,
     )
+    from maya_brew.attributes import creation
 
     assert_type(creation.add_bool(node, "b"), NumericBooleanAttribute)
     assert_type(creation.add_int("n", "i", min_value=0), NumericIntAttribute)
@@ -110,3 +119,15 @@ def check_immutable_datatypes(matrix: Matrix, vector: Vector) -> None:
     assert_type(vector.x, float)
     assert_type(vector.normalize(), NoReturn)
     assert_type(matrix.setToIdentity(), NoReturn)
+
+
+def check_top_level_access() -> None:
+    import maya_brew as mb
+
+    transform = mb.node_types.Transform.create("cube")
+    assert_type(transform, mb.node_types.Transform)
+    assert_type(
+        transform.attributes("translate", mb.attribute_types.Numeric3DoubleAttribute),
+        mb.attribute_types.Numeric3DoubleAttribute,
+    )
+    assert_type(mb.datatypes.Vector(1, 2, 3).as_tuple(), tuple[float, float, float])

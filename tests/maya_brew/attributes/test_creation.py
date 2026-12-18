@@ -1,6 +1,7 @@
 import maya.cmds as cmds
 import pytest
-from maya_brew.attributes import attribute_types, creation
+from maya_brew import attribute_types
+from maya_brew.attributes import creation
 from maya_brew.exceptions import MayaBrewAttributeError
 
 

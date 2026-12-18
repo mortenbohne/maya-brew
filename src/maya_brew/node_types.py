@@ -1,14 +1,14 @@
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ._generated.maya_2027.classes import *  # noqa: F403, F401
+    from .nodes._generated.maya_2027.classes import *  # noqa: F403, F401
 
-from ._foundation import node_extensions as _node_extensions
-from ._foundation.node_registry import registry as _registry
+from .nodes._foundation import node_extensions as _node_extensions
+from .nodes._foundation.node_registry import registry as _registry
 
 
 def __getattr__(name: str) -> type[_node_extensions.Node]:
-    from ._foundation.native_node_hierarchy import (
+    from .nodes._foundation.native_node_hierarchy import (
         discover_node_types,
         python_class_name,
     )

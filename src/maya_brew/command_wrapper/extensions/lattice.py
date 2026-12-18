@@ -1,5 +1,5 @@
 from ... import _maya_cmds
-from ...nodes.node_types import Ffd
+from ...node_types import Ffd
 from ..extension_utils import _first_node_result, mode_node_command
 
 lattice = mode_node_command(

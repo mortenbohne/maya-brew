@@ -1,5 +1,5 @@
 from ... import _maya_cmds
-from ...nodes.node_types import Tension
+from ...node_types import Tension
 from ..extension_utils import _single_node_result, mode_node_command
 
 tension = mode_node_command(

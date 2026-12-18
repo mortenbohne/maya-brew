@@ -1,12 +1,11 @@
 import maya.cmds as maya_cmds
 import pytest
-from maya_brew import cmds
+from maya_brew import cmds, node_types
 from maya_brew.command_wrapper.extensions.flexor import (
     FlexorDeformerCommand,
     FlexorType,
 )
 from maya_brew.exceptions import NodeException
-from maya_brew.nodes import node_types
 
 
 def test_flexor_creation_returns_flexor_shape_wrapper() -> None:

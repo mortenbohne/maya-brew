@@ -50,7 +50,7 @@ def translate_path():
 def test_cast_accepts_expected_type_and_broader_classes(
     translate_path, expected_class_name
 ):
-    from maya_brew.attributes import attribute_types
+    from maya_brew import attribute_types
     from maya_brew.attributes.casting import cast
 
     expected_type = getattr(attribute_types, expected_class_name)
@@ -70,7 +70,7 @@ def test_cast_accepts_handwritten_extension_as_expected_type(translate_path):
 
 
 def test_cast_rejects_unexpected_type(translate_path):
-    from maya_brew.attributes.attribute_types import NumericDoubleAttribute
+    from maya_brew.attribute_types import NumericDoubleAttribute
     from maya_brew.attributes.casting import cast
     from maya_brew.exceptions import AttributeCastingException, MayaBrewAttributeError
 

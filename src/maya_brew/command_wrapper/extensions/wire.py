@@ -1,5 +1,5 @@
 from ... import _maya_cmds
-from ...nodes.node_types import Wire
+from ...node_types import Wire
 from ..extension_utils import _first_node_result, mode_node_command
 
 wire = mode_node_command(

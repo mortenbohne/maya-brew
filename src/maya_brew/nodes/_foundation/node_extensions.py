@@ -1,4 +1,4 @@
-from typing import TYPE_CHECKING, Any, Callable, ClassVar, Self, TypeVar, overload
+from typing import TYPE_CHECKING, Any, Callable, ClassVar, Self
 
 from ... import OpenMaya2, _maya_cmds
 from ...exceptions import AbstractNodeCreationError, NodeException
@@ -7,8 +7,8 @@ from .. import casting
 
 if TYPE_CHECKING:
     from ...attributes._foundation.attribute_extensions import Attribute
+    from ...attributes.node_attributes import NodeAttributes
 
-A = TypeVar("A", bound="Attribute")
 logger = get_logger(__name__)
 
 
@@ -63,27 +63,11 @@ class Node:
             raise NodeException("Generic Node has no native Maya type")
         return _maya_cmds.createNode(cls._maya_type, **kwargs)
 
-    @overload
-    def list_attributes(self, attr_type: type[A], **kwargs: Any) -> list[A]: ...
+    @property
+    def attributes(self) -> "NodeAttributes":
+        from ...attributes.node_attributes import NodeAttributes
 
-    @overload
-    def list_attributes(
-        self, attr_type: None = None, **kwargs: Any
-    ) -> list["Attribute"]: ...
-
-    def list_attributes(
-        self, attr_type: "type[A] | None" = None, **kwargs: Any
-    ) -> "list[A] | list[Attribute]":
-        from ...attributes import cast as cast_attribute
-
-        try:
-            names = _maya_cmds.listAttr(str(self), **kwargs)
-        except RuntimeError as e:
-            raise NodeException(f"Cannot list attributes on '{self}': {e}") from e
-        attrs = [cast_attribute(f"{self}.{name}") for name in names or []]
-        if attr_type is not None:
-            return [attr for attr in attrs if isinstance(attr, attr_type)]
-        return attrs
+        return NodeAttributes(self)
 
     @property
     def at(self) -> "AttributeAccessor":
