@@ -10,6 +10,10 @@ class MayaBrewAttributeError(MayaBrewException, AttributeError):
     pass
 
 
+class AttributeCastingException(MayaBrewAttributeError):
+    """Raised when an attribute is not of the expected wrapper type."""
+
+
 class SceneException(MayaBrewException):
     """Base class for scene-related exceptions."""
 

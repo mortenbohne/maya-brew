@@ -75,6 +75,7 @@ class AttributeRegistry:
             self._type_classes = build_runtime_classes()
         else:
             self._type_classes = snapshot.TYPE_CLASSES
+        self._classes_by_name = _index_by_name(self._type_classes)
 
     def get_class(self, attribute_type: AttributeType) -> type[Attribute]:
         try:
@@ -87,3 +88,22 @@ class AttributeRegistry:
             raise MayaBrewAttributeError(
                 f"No generated attribute class is registered for {attribute_type!r}."
             ) from e
+
+    def get_class_by_name(self, name: str) -> type[Attribute]:
+        try:
+            return self._classes_by_name[name]
+        except KeyError as e:
+            raise MayaBrewAttributeError(f"No attribute class named {name!r}") from e
+
+
+def _index_by_name(
+    type_classes: dict[AttributeType, type[Attribute]],
+) -> dict[str, type[Attribute]]:
+    """Index classes by name, including the alias names generated snapshots export."""
+    by_name = {wrapper.__name__: wrapper for wrapper in type_classes.values()}
+    for family, subtypes in discover_attribute_subtypes().items():
+        for value, aliases in subtypes.items():
+            wrapper = type_classes[AttributeType(family, value)]
+            for alias in subtype_class_names(family, aliases):
+                by_name[alias] = wrapper
+    return by_name
