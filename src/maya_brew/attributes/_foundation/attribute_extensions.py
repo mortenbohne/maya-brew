@@ -2,6 +2,7 @@ from collections.abc import Sequence
 from typing import Any
 
 from ... import OpenMaya2, _maya_cmds
+from ...datatypes import Matrix, Vector
 from ...exceptions import MayaBrewAttributeError
 
 
@@ -229,12 +230,11 @@ class Numeric2DoubleAttribute(_NumericCompoundAttribute):
 
 
 class Numeric3DoubleAttribute(_NumericCompoundAttribute):
-    def get(self) -> tuple[float, float, float]:
-        x, y, z = self._numeric_data()
-        return x, y, z
+    def get(self) -> Vector:
+        return Vector(self._numeric_data())
 
-    def set(self, value: tuple[float, float, float]) -> None:
-        self._set_native(*value)
+    def set(self, value: OpenMaya2.MVector | tuple[float, float, float]) -> None:
+        self._set_native(value[0], value[1], value[2])
 
 
 class Numeric4DoubleAttribute(_NumericCompoundAttribute):
@@ -283,9 +283,9 @@ class TypedStringAttribute(Attribute):
 
 
 class _MatrixValueAttribute(Attribute):
-    def get(self) -> OpenMaya2.MMatrix:
+    def get(self) -> Matrix:
         try:
-            return OpenMaya2.MFnMatrixData(self.plug.asMObject()).matrix()
+            return Matrix(OpenMaya2.MFnMatrixData(self.plug.asMObject()).matrix())
         except RuntimeError as e:
             # Typed matrix attributes hold no data object until they are first set.
             raise MayaBrewAttributeError(
