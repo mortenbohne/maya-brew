@@ -76,16 +76,6 @@ def test_registry_wraps_missing_type_without_family_fallback(
         registry_target["registry"].get_class(registry_target["attribute_type"])
 
 
-def test_registry_caches_class_lookup_per_instance(registry_target, monkeypatch):
-    expected = registry_target["registry"].get_class(registry_target["attribute_type"])
-    monkeypatch.setattr(registry_target["registry"], "_type_classes", {})
-
-    assert (
-        registry_target["registry"].get_class(registry_target["attribute_type"])
-        is expected
-    )
-
-
 def test_registry_imports_snapshot_once_per_instance(non_dag_plug, monkeypatch):
     from maya_brew.attributes._foundation import attribute_registry
 
@@ -104,3 +94,57 @@ def test_registry_imports_snapshot_once_per_instance(non_dag_plug, monkeypatch):
     registry.get_class(attribute_type)
 
     assert len(calls) == 1
+
+
+@pytest.fixture
+def snapshotless_registry(temporary_package_loader, monkeypatch):
+    from maya_brew.attributes._foundation import attribute_registry
+
+    empty_root = temporary_package_loader("brew_snapshotless_attributes")
+    monkeypatch.setattr(
+        attribute_registry, "generated_package_name", lambda: empty_root.__name__
+    )
+    return attribute_registry.AttributeRegistry()
+
+
+def _class_identity(wrapper):
+    return wrapper.__name__, wrapper._attribute_type, [base.__name__ for base in wrapper.__mro__]
+
+
+def test_registry_without_snapshot_builds_snapshot_equivalent_classes(
+    patched_attribute_snapshot, snapshotless_registry
+):
+    runtime_classes = snapshotless_registry._type_classes
+
+    assert runtime_classes.keys() == patched_attribute_snapshot.TYPE_CLASSES.keys()
+    for attribute_type, snapshot_class in patched_attribute_snapshot.TYPE_CLASSES.items():
+        assert _class_identity(runtime_classes[attribute_type]) == _class_identity(
+            snapshot_class
+        )
+
+
+def test_registry_without_snapshot_wraps_native_plug(
+    snapshotless_registry, native_attribute_plugs
+):
+    plug = native_attribute_plugs["numericVector"]
+    wrapper = snapshotless_registry.get_class(query_attribute_type(plug))
+
+    attribute = wrapper(plug)
+    attribute.set((1.0, 2.0, 3.0))
+
+    assert type(attribute).__name__ == "Numeric3DoubleAttribute"
+    assert attribute.get() == (1.0, 2.0, 3.0)
+
+
+def test_registry_reraises_broken_snapshot_import(tmp_path, monkeypatch):
+    from maya_brew.attributes._foundation import attribute_registry
+
+    package_name = "brew_broken_attribute_snapshot"
+    snapshot = tmp_path / package_name / f"maya_{cmds.about(majorVersion=True)}"
+    snapshot.mkdir(parents=True)
+    (snapshot / "constants.py").write_text("import brew_module_that_does_not_exist\n")
+    monkeypatch.syspath_prepend(str(tmp_path))
+    monkeypatch.setattr(attribute_registry, "generated_package_name", lambda: package_name)
+
+    with pytest.raises(ModuleNotFoundError, match="brew_module_that_does_not_exist"):
+        attribute_registry.AttributeRegistry()

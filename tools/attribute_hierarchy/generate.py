@@ -8,6 +8,8 @@ from maya_brew.attributes._foundation import attribute_extensions as ae
 from maya_brew.attributes._foundation.native_attribute_hierarchy import (
     AttributeFamily,
     AttributeType,
+    family_class_name,
+    subtype_class_names,
 )
 
 HEADER = "# AUTO-GENERATED; DO NOT EDIT.\n# @generated\n"
@@ -51,13 +53,13 @@ def generate_attribute_files(
     )
     wrappers: dict[str, type[ae.Attribute]] = {}
     for family in ordered_families:
-        class_name = family.name.removeprefix("MFn")
+        class_name = family_class_name(family.name)
         parent_name = family.parent
         if parent_name is None:
             parent = "ae.Attribute"
             parent_class = ae.Attribute
         else:
-            parent = parent_name.removeprefix("MFn")
+            parent = family_class_name(parent_name)
             parent_class = wrappers[parent_name]
         attribute_type = AttributeType(family.name)
         class_source, stub_source, wrapper = _class_sources(
@@ -69,13 +71,9 @@ def generate_attribute_files(
         constants.append(f"    {attribute_type!r}: classes.{class_name},\n")
 
     for family, values in sorted(subtypes.items()):
-        parent = family.removeprefix("MFn")
-        prefix = parent.removesuffix("Attribute")
+        parent = family_class_name(family)
         for value, aliases in sorted(values.items()):
-            names = [
-                f"{prefix}{alias.removeprefix('k')}Attribute"
-                for alias in sorted(aliases)
-            ]
+            names = subtype_class_names(family, aliases)
             class_name = names[0]
             attribute_type = AttributeType(family, value)
             class_source, stub_source, _ = _class_sources(

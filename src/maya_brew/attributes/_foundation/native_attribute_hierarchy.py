@@ -24,6 +24,16 @@ class AttributeType:
     subtype: int | None = None
 
 
+def family_class_name(family: str) -> str:
+    return family.removeprefix("MFn")
+
+
+def subtype_class_names(family: str, aliases: tuple[str, ...]) -> list[str]:
+    """Name a subtype after each native alias; the first name is the canonical class."""
+    prefix = family_class_name(family).removesuffix("Attribute")
+    return [f"{prefix}{alias.removeprefix('k')}Attribute" for alias in sorted(aliases)]
+
+
 def discover_attribute_families() -> dict[str, AttributeFamily]:
     families: dict[str, AttributeFamily] = {}
     for name, function_set in vars(OpenMaya2).items():
