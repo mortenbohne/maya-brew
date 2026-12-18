@@ -139,3 +139,42 @@ def test_resolvable_path_binds_plug(path_targets, path):
     from maya_brew.attributes._foundation.attribute_extensions import Attribute
 
     assert Attribute(path).name() == path
+
+
+@pytest.fixture
+def owner_targets():
+    group = cmds.group(empty=True, name="owner_group")
+    child = cmds.polyCube(name="owner_cube")[0]
+    cmds.parent(child, group)
+    # A second cube with the same short name makes the DAG path ambiguous.
+    cmds.polyCube(name="owner_cube")
+    network = cmds.createNode("network", name="owner_network")
+    cmds.addAttr(network, longName="unreadable", attributeType="double", readable=False)
+
+
+@pytest.mark.parametrize(
+    "path, expected_type, expected_name",
+    [
+        ("|owner_group|owner_cube.translateX", "Transform", "|owner_group|owner_cube"),
+        (
+            "|owner_group|owner_cube|owner_cubeShape.visibility",
+            "Mesh",
+            "|owner_group|owner_cube|owner_cubeShape",
+        ),
+        ("owner_network.message", "Network", "owner_network"),
+    ],
+)
+def test_node_returns_wrapped_owner(owner_targets, path, expected_type, expected_name):
+    from maya_brew.attributes import cast
+
+    owner = cast(path).node()
+
+    assert type(owner).__name__ == expected_type
+    assert str(owner) == expected_name
+
+
+def test_is_readable(owner_targets):
+    from maya_brew.attributes import cast
+
+    assert cast("owner_network.message").is_readable()
+    assert not cast("owner_network.unreadable").is_readable()

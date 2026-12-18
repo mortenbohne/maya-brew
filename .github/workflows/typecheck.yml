@@ -41,8 +41,6 @@ jobs:
       - name: Sync dependencies
         run: uv sync --locked --extra dev
       - name: Run mypy
-        # node_attribute.py is the legacy hierarchy, removed in #61.
         run: >
           uv run --with mypy==2.5.0 mypy --warn-unused-ignores
-          --exclude 'node_attribute\.py$'
           tests/typing/attributes.py src/maya_brew/attributes src/maya_brew/datatypes.py

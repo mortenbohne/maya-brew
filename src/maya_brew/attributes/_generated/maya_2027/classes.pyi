@@ -29,7 +29,7 @@ class MatrixAttribute(ae.MatrixAttribute, Attribute):
     _attribute_type: ClassVar[AttributeType]
 
 
-class MessageAttribute(Attribute):
+class MessageAttribute(ae.MessageAttribute, Attribute):
     _attribute_type: ClassVar[AttributeType]
 
 
