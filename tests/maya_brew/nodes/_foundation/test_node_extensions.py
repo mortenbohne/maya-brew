@@ -1,8 +1,8 @@
 import maya.cmds as cmds
 import pytest
 from maya_brew.exceptions import AbstractNodeCreationError
-from maya_brew.nodes._foundation.node_extensions import Node
 from maya_brew.node_types import DagNode, Joint, MultiplyDivide, Transform
+from maya_brew.nodes._foundation.node_extensions import Node
 
 
 class MyTransform(Transform):

@@ -2,8 +2,8 @@ from collections.abc import Sequence
 from typing import Any
 
 from ... import _maya_cmds
-from ...nodes._foundation.node_extensions import Node
 from ...node_types import Joint
+from ...nodes._foundation.node_extensions import Node
 from ..extension_utils import _call_command, _node_result, _node_target_names
 
 

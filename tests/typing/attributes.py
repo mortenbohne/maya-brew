@@ -1,10 +1,6 @@
 from typing import Any, NoReturn, assert_type
 
 from maya_brew import OpenMaya2
-from maya_brew.attributes import cast
-from maya_brew.attributes._foundation.attribute_extensions import (
-    Attribute as AttributeBase,
-)
 from maya_brew.attribute_types import (
     EnumAttribute,
     MatrixAttribute,
@@ -17,6 +13,10 @@ from maya_brew.attribute_types import (
     TypedMatrixAttribute,
     TypedStringAttribute,
     UnitDistanceAttribute,
+)
+from maya_brew.attributes import cast
+from maya_brew.attributes._foundation.attribute_extensions import (
+    Attribute as AttributeBase,
 )
 from maya_brew.datatypes import Matrix, Vector
 from maya_brew.nodes._foundation.node_extensions import Node
@@ -88,11 +88,11 @@ def check_datatypes(matrix: Matrix, vector: Vector) -> None:
 
 
 def check_creation(node: Node) -> None:
-    from maya_brew.attributes import creation
     from maya_brew.attribute_types import (
         MessageAttribute,
         NumericIntAttribute,
     )
+    from maya_brew.attributes import creation
 
     assert_type(creation.add_bool(node, "b"), NumericBooleanAttribute)
     assert_type(creation.add_int("n", "i", min_value=0), NumericIntAttribute)

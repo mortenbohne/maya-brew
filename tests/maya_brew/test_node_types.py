@@ -1,8 +1,8 @@
 import logging
 
 import maya.cmds as cmds
-import maya_brew.nodes.casting
 import maya_brew.node_types
+import maya_brew.nodes.casting
 import pytest
 from maya_brew.attributes._foundation.attribute_extensions import Attribute
 from maya_brew.exceptions import MayaBrewAttributeError

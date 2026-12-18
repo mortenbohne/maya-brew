@@ -3,7 +3,6 @@ import maya_brew
 import maya_brew.nodes.casting
 import pytest
 from maya_brew.exceptions import NodeCastingException, NodeException
-from maya_brew.nodes.casting import cast
 from maya_brew.node_types import (
     DagNode,
     Joint,
@@ -12,6 +11,7 @@ from maya_brew.node_types import (
     Transform,
     Unknown,
 )
+from maya_brew.nodes.casting import cast
 
 
 def test_string_to_dag_path(test_cube, test_namespace, test_cube_short_name):

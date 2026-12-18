@@ -3,9 +3,8 @@ from typing import Any
 
 import maya.cmds as maya_cmds
 import pytest
-from maya_brew import cmds
+from maya_brew import cmds, node_types
 from maya_brew.exceptions import NodeCastingException
-from maya_brew import node_types
 
 
 @dataclass(frozen=True)

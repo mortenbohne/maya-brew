@@ -6,6 +6,7 @@ if TYPE_CHECKING:
     import maya.api.OpenMaya as OpenMaya2
 else:
     import maya.api._OpenMaya_py2 as OpenMaya2  # noqa
+
 import maya.cmds as _maya_cmds  # noqa: F401
 
 PACKAGE_NAME = "MAYA_BREW"
@@ -53,5 +54,6 @@ def init():
 if MAYA_BREW_AUTOINIT:
     init()
 
+from . import attribute_types  # noqa: E402, F401
 from . import command_wrapper as cmds  # noqa: E402, F401
-from . import attribute_types, datatypes, node_types  # noqa: E402, F401
+from . import datatypes, node_types  # noqa: E402, F401

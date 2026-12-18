@@ -3,8 +3,8 @@ import pytest
 from maya_brew import cmds
 from maya_brew.command_wrapper import joint
 from maya_brew.exceptions import NodeException
-from maya_brew.nodes.casting import cast
 from maya_brew.node_types import Joint
+from maya_brew.nodes.casting import cast
 
 
 @pytest.fixture
