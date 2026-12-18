@@ -50,18 +50,23 @@ failures such as `NoMatchingNodes`, broader categories such as
 `NodeCastingException`, or `MayaBrewException` for all library-defined errors.
 
 Python node classes follow Maya's node-type inheritance, including intermediate
-ancestors. `cast` selects the exact native class for an existing node;
-direct constructors remain explicit.
+ancestors. `create` makes a new node of a concrete class, passing extra
+keywords to `createNode`; abstract classes such as `DagNode` raise
+`AbstractNodeCreationError`. `cast` selects the exact native class for an
+existing node; direct constructors remain explicit.
 
 ```python
+import maya_brew as mb
 from maya_brew.nodes.casting import cast
-from maya_brew.node_types import Transform
 
-node = cast("my_transform")
-assert isinstance(node, Transform)
+group = mb.node_types.Transform.create("group")
+child = mb.node_types.Transform.create("child", parent=group)  # createNode flags
+cube, history = mb.cmds.polyCube(name="cube")  # wrapped commands return nodes too
 
-transform = cast("my_transform", Transform)  # Typed and checked as Transform
+node = cast("child")
+assert isinstance(node, mb.node_types.Transform)
 
+transform = cast("child", mb.node_types.Transform)  # Typed and checked as Transform
 ```
 
 ### Attributes
