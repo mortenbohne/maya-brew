@@ -157,3 +157,13 @@ def test_registry_reraises_broken_snapshot_import(tmp_path, monkeypatch):
 
     with pytest.raises(ModuleNotFoundError, match="brew_module_that_does_not_exist"):
         attribute_registry.AttributeRegistry()
+
+
+def test_registry_without_snapshot_resolves_class_and_alias_names(
+    snapshotless_registry,
+):
+    canonical = snapshotless_registry.get_class_by_name("Numeric2IntAttribute")
+
+    assert snapshotless_registry.get_class_by_name("Numeric2LongAttribute") is canonical
+    with pytest.raises(MayaBrewAttributeError, match="NotAnAttributeClass"):
+        snapshotless_registry.get_class_by_name("NotAnAttributeClass")

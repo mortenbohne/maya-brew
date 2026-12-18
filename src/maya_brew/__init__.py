@@ -1,7 +1,11 @@
 import logging
 import os
+from typing import TYPE_CHECKING
 
-import maya.api._OpenMaya_py2 as OpenMaya2  # noqa
+if TYPE_CHECKING:
+    import maya.api.OpenMaya as OpenMaya2
+else:
+    import maya.api._OpenMaya_py2 as OpenMaya2  # noqa
 import maya.cmds as _maya_cmds  # noqa: F401
 
 PACKAGE_NAME = "MAYA_BREW"

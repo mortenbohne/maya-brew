@@ -226,3 +226,30 @@ def test_connect_and_disconnect_accept_destination_kinds(
 
     source.disconnect(destination)
     assert not cmds.isConnected(source_path, destination_path)
+
+
+@pytest.fixture
+def int64_path():
+    from maya_brew import OpenMaya2
+
+    # addAttr has no 64-bit integer type; the API is the only way to create one.
+    node = cmds.createNode("network", name="int64_values")
+    attribute = OpenMaya2.MFnNumericAttribute().create(
+        "bigValue", "bigValue", OpenMaya2.MFnNumericData.kInt64, 0
+    )
+    selection = OpenMaya2.MSelectionList()
+    selection.add(node)
+    OpenMaya2.MFnDependencyNode(selection.getDependNode(0)).addAttribute(attribute)
+    return f"{node}.bigValue"
+
+
+@pytest.mark.parametrize("value", [5, 2**40, -(2**40)])
+def test_int64_round_trip(int64_path, value):
+    from maya_brew.attributes import cast
+
+    attribute = cast(int64_path)
+
+    attribute.set(value)
+
+    assert type(attribute).__name__ == "NumericInt64Attribute"
+    assert attribute.get() == value

@@ -136,7 +136,8 @@ class NumericIntAttribute(NumericAttribute):
 
 class NumericInt64Attribute(NumericAttribute):
     def get(self) -> int:
-        return self.plug.asInt64()
+        # MPlug has no 64-bit reader, and asInt() silently returns 0 for large values.
+        return _maya_cmds.getAttr(self.name())
 
     def set(self, value: int) -> None:
         self._set_native(value)
@@ -292,7 +293,7 @@ class _MatrixValueAttribute(Attribute):
             ) from e
 
     def set(self, value: OpenMaya2.MMatrix | Sequence[float]) -> None:
-        self._set_native(*value, type="matrix")
+        self._set_native(OpenMaya2.MMatrix(value), type="matrix")
 
 
 class MatrixAttribute(_MatrixValueAttribute):
