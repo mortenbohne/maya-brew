@@ -253,3 +253,58 @@ def test_int64_round_trip(int64_path, value):
 
     assert type(attribute).__name__ == "NumericInt64Attribute"
     assert attribute.get() == value
+
+
+@pytest.fixture
+def meter_scene():
+    original = cmds.currentUnit(query=True, linear=True)
+    cmds.currentUnit(linear="m")
+    yield
+    cmds.currentUnit(linear=original)
+
+
+def test_rotate_round_trips_in_ui_units(cube):
+    from maya_brew.attributes import cast
+
+    rotate = cast(f"{cube}.rotate")
+
+    rotate.set((90.0, 45.0, 0.0))
+
+    assert rotate.get() == pytest.approx((90.0, 45.0, 0.0))
+
+
+def test_translate_round_trips_in_ui_units(cube, meter_scene):
+    from maya_brew.attributes import cast
+
+    translate = cast(f"{cube}.translate")
+
+    translate.set((1.0, 2.0, 3.0))
+
+    assert translate.get() == pytest.approx((1.0, 2.0, 3.0))
+
+
+def test_numeric3_double_returns_vector_and_accepts_mvector(cube):
+    from maya_brew import OpenMaya2
+    from maya_brew.attributes import cast
+    from maya_brew.datatypes import Vector
+
+    translate = cast(f"{cube}.translate")
+
+    translate.set(OpenMaya2.MVector(1.0, 2.0, 3.0))
+
+    assert isinstance(translate.get(), Vector)
+    assert translate.get() == (1.0, 2.0, 3.0)
+
+
+def test_numeric3_double_rejects_two_values_instead_of_padding(cube):
+    from maya_brew.attributes import cast
+
+    with pytest.raises(IndexError):
+        cast(f"{cube}.translate").set((1.0, 2.0))  # type: ignore[arg-type]
+
+
+def test_matrix_attribute_returns_matrix(matrix_node):
+    from maya_brew.attributes import cast
+    from maya_brew.datatypes import Matrix
+
+    assert isinstance(cast(f"{matrix_node}.numericMatrix").get(), Matrix)
