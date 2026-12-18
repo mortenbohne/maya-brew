@@ -161,8 +161,8 @@ class NumericDoubleAttribute(NumericAttribute):
 
 class _NumericCompoundAttribute(NumericAttribute):
     def _numeric_data(self) -> tuple[Any, ...]:
-        # Reading the data object keeps int compounds as ints; child plugs read as doubles.
-        return tuple(OpenMaya2.MFnNumericData(self.plug.asMObject()).getData())
+        # getAttr reads in UI units like setAttr writes; plug data would be internal units.
+        return tuple(_maya_cmds.getAttr(self.name())[0])
 
 
 class Numeric2ShortAttribute(_NumericCompoundAttribute):

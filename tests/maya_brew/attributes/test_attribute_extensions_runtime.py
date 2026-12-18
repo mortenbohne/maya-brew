@@ -253,3 +253,31 @@ def test_int64_round_trip(int64_path, value):
 
     assert type(attribute).__name__ == "NumericInt64Attribute"
     assert attribute.get() == value
+
+
+@pytest.fixture
+def meter_scene():
+    original = cmds.currentUnit(query=True, linear=True)
+    cmds.currentUnit(linear="m")
+    yield
+    cmds.currentUnit(linear=original)
+
+
+def test_rotate_round_trips_in_ui_units(cube):
+    from maya_brew.attributes import cast
+
+    rotate = cast(f"{cube}.rotate")
+
+    rotate.set((90.0, 45.0, 0.0))
+
+    assert rotate.get() == pytest.approx((90.0, 45.0, 0.0))
+
+
+def test_translate_round_trips_in_ui_units(cube, meter_scene):
+    from maya_brew.attributes import cast
+
+    translate = cast(f"{cube}.translate")
+
+    translate.set((1.0, 2.0, 3.0))
+
+    assert translate.get() == pytest.approx((1.0, 2.0, 3.0))
