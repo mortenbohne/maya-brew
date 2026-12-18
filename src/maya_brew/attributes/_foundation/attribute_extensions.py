@@ -16,14 +16,22 @@ class Attribute:
     def _plug_from_path(path: str) -> OpenMaya2.MPlug:
         selection = OpenMaya2.MSelectionList()
         try:
-            selection.add(path)
-            return selection.getPlug(0)
-        except (RuntimeError, TypeError):
-            node_path, attribute_path = path.split(".", 1)
-            selection.clear()
-            selection.add(node_path)
-            fn_dep = OpenMaya2.MFnDependencyNode(selection.getDependNode(0))
-            return fn_dep.findPlug(attribute_path, False)
+            try:
+                selection.add(path)
+                plug = selection.getPlug(0)
+            except (RuntimeError, TypeError):
+                # Unindexed array children are not selectable; pivot names select components.
+                node_path, _, attribute_path = path.partition(".")
+                selection.clear()
+                selection.add(node_path)
+                fn_dep = OpenMaya2.MFnDependencyNode(selection.getDependNode(0))
+                plug = fn_dep.findPlug(attribute_path, False)
+        except RuntimeError as e:
+            raise MayaBrewAttributeError(f"Cannot resolve attribute {path!r}: {e}") from e
+        # Selecting a dependency node name yields a null plug instead of raising.
+        if plug.isNull:
+            raise MayaBrewAttributeError(f"{path!r} is not an attribute path")
+        return plug
 
     def name(self) -> str:
         return self.plug.name()

@@ -106,3 +106,36 @@ def test_handwritten_extension_is_used_by_runtime_and_stub(
     stub_namespace = {}
     exec(compile(artifacts["classes.pyi"], "classes.pyi", "exec"), stub_namespace)
     assert issubclass(stub_namespace["NumericFloatAttribute"], NumericFloatAttribute)
+
+
+@pytest.fixture
+def path_targets():
+    cmds.createNode("network", name="path_network")
+    cmds.polyCube(name="path_cube")
+
+
+@pytest.mark.parametrize(
+    "path",
+    [
+        "path_network",
+        "path_network.",
+        "path_cube",
+        "path_network.doesNotExist",
+        "missingNode.translateX",
+    ],
+)
+def test_unresolvable_path_raises_attribute_error(path_targets, path):
+    from maya_brew.attributes._foundation.attribute_extensions import Attribute
+    from maya_brew.exceptions import MayaBrewAttributeError
+
+    with pytest.raises(MayaBrewAttributeError, match=repr(path).replace(".", r"\.")):
+        Attribute(path)
+
+
+@pytest.mark.parametrize(
+    "path", ["path_cube.rotatePivot", "path_network.message", "path_cube.translateX"]
+)
+def test_resolvable_path_binds_plug(path_targets, path):
+    from maya_brew.attributes._foundation.attribute_extensions import Attribute
+
+    assert Attribute(path).name() == path
