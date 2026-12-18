@@ -165,3 +165,25 @@ def test_written_snapshot_imports_with_native_type_lookup(
     float_type = AttributeType("MFnNumericAttribute", OpenMaya2.MFnNumericData.kFloat)
     assert constants.TYPE_CLASSES[float_type] is classes.NumericFloatAttribute
     assert classes.NumericIntAttribute is classes.NumericLongAttribute
+
+
+def test_committed_snapshot_matches_generator(native_inventory):
+    from pathlib import Path
+
+    from maya_brew.attributes import _generated
+    from tools.attribute_hierarchy.generate import generate_attribute_files
+
+    version = cmds.about(majorVersion=True)
+    snapshot = Path(_generated.__file__).parent / f"maya_{version}"
+
+    artifacts = generate_attribute_files(*native_inventory)
+
+    stale = [
+        filename
+        for filename, content in artifacts.items()
+        if (snapshot / filename).read_text(encoding="utf-8") != content
+    ]
+    assert not stale, (
+        f"Committed attribute snapshot for Maya {version} is stale: {stale}. "
+        "Regenerate with `mayapy -m tools.generate`."
+    )

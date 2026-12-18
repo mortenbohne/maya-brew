@@ -13,7 +13,7 @@ class CompoundAttribute(Attribute):
     _attribute_type: ClassVar[AttributeType]
 
 
-class EnumAttribute(Attribute):
+class EnumAttribute(ae.EnumAttribute, Attribute):
     _attribute_type: ClassVar[AttributeType]
 
 
@@ -25,7 +25,7 @@ class LightDataAttribute(Attribute):
     _attribute_type: ClassVar[AttributeType]
 
 
-class MatrixAttribute(Attribute):
+class MatrixAttribute(ae.MatrixAttribute, Attribute):
     _attribute_type: ClassVar[AttributeType]
 
 
@@ -33,7 +33,7 @@ class MessageAttribute(Attribute):
     _attribute_type: ClassVar[AttributeType]
 
 
-class NumericAttribute(Attribute):
+class NumericAttribute(ae.NumericAttribute, Attribute):
     _attribute_type: ClassVar[AttributeType]
 
 
@@ -41,81 +41,81 @@ class TypedAttribute(Attribute):
     _attribute_type: ClassVar[AttributeType]
 
 
-class UnitAttribute(Attribute):
+class UnitAttribute(ae.UnitAttribute, Attribute):
     _attribute_type: ClassVar[AttributeType]
 
 
-class NumericBooleanAttribute(NumericAttribute):
+class NumericBooleanAttribute(ae.NumericBooleanAttribute, NumericAttribute):
     _attribute_type: ClassVar[AttributeType]
 
 
-class NumericByteAttribute(NumericAttribute):
+class NumericByteAttribute(ae.NumericByteAttribute, NumericAttribute):
     _attribute_type: ClassVar[AttributeType]
 
 
-class NumericCharAttribute(NumericAttribute):
+class NumericCharAttribute(ae.NumericCharAttribute, NumericAttribute):
     _attribute_type: ClassVar[AttributeType]
 
 
-class NumericShortAttribute(NumericAttribute):
+class NumericShortAttribute(ae.NumericShortAttribute, NumericAttribute):
     _attribute_type: ClassVar[AttributeType]
 
 
-class Numeric2ShortAttribute(NumericAttribute):
+class Numeric2ShortAttribute(ae.Numeric2ShortAttribute, NumericAttribute):
     _attribute_type: ClassVar[AttributeType]
 
 
-class Numeric3ShortAttribute(NumericAttribute):
+class Numeric3ShortAttribute(ae.Numeric3ShortAttribute, NumericAttribute):
     _attribute_type: ClassVar[AttributeType]
 
 
-class NumericIntAttribute(NumericAttribute):
+class NumericIntAttribute(ae.NumericIntAttribute, NumericAttribute):
     _attribute_type: ClassVar[AttributeType]
 
 NumericLongAttribute = NumericIntAttribute
 
 
-class Numeric2IntAttribute(NumericAttribute):
+class Numeric2IntAttribute(ae.Numeric2IntAttribute, NumericAttribute):
     _attribute_type: ClassVar[AttributeType]
 
 Numeric2LongAttribute = Numeric2IntAttribute
 
 
-class Numeric3IntAttribute(NumericAttribute):
+class Numeric3IntAttribute(ae.Numeric3IntAttribute, NumericAttribute):
     _attribute_type: ClassVar[AttributeType]
 
 Numeric3LongAttribute = Numeric3IntAttribute
 
 
-class NumericInt64Attribute(NumericAttribute):
+class NumericInt64Attribute(ae.NumericInt64Attribute, NumericAttribute):
     _attribute_type: ClassVar[AttributeType]
 
 
-class NumericFloatAttribute(NumericAttribute):
+class NumericFloatAttribute(ae.NumericFloatAttribute, NumericAttribute):
     _attribute_type: ClassVar[AttributeType]
 
 
-class Numeric2FloatAttribute(NumericAttribute):
+class Numeric2FloatAttribute(ae.Numeric2FloatAttribute, NumericAttribute):
     _attribute_type: ClassVar[AttributeType]
 
 
-class Numeric3FloatAttribute(NumericAttribute):
+class Numeric3FloatAttribute(ae.Numeric3FloatAttribute, NumericAttribute):
     _attribute_type: ClassVar[AttributeType]
 
 
-class NumericDoubleAttribute(NumericAttribute):
+class NumericDoubleAttribute(ae.NumericDoubleAttribute, NumericAttribute):
     _attribute_type: ClassVar[AttributeType]
 
 
-class Numeric2DoubleAttribute(NumericAttribute):
+class Numeric2DoubleAttribute(ae.Numeric2DoubleAttribute, NumericAttribute):
     _attribute_type: ClassVar[AttributeType]
 
 
-class Numeric3DoubleAttribute(NumericAttribute):
+class Numeric3DoubleAttribute(ae.Numeric3DoubleAttribute, NumericAttribute):
     _attribute_type: ClassVar[AttributeType]
 
 
-class Numeric4DoubleAttribute(NumericAttribute):
+class Numeric4DoubleAttribute(ae.Numeric4DoubleAttribute, NumericAttribute):
     _attribute_type: ClassVar[AttributeType]
 
 
@@ -135,11 +135,11 @@ class TypedPluginGeometryAttribute(TypedAttribute):
     _attribute_type: ClassVar[AttributeType]
 
 
-class TypedStringAttribute(TypedAttribute):
+class TypedStringAttribute(ae.TypedStringAttribute, TypedAttribute):
     _attribute_type: ClassVar[AttributeType]
 
 
-class TypedMatrixAttribute(TypedAttribute):
+class TypedMatrixAttribute(ae.TypedMatrixAttribute, TypedAttribute):
     _attribute_type: ClassVar[AttributeType]
 
 
@@ -223,13 +223,13 @@ class TypedFalloffFunctionAttribute(TypedAttribute):
     _attribute_type: ClassVar[AttributeType]
 
 
-class UnitAngleAttribute(UnitAttribute):
+class UnitAngleAttribute(ae.UnitAngleAttribute, UnitAttribute):
     _attribute_type: ClassVar[AttributeType]
 
 
-class UnitDistanceAttribute(UnitAttribute):
+class UnitDistanceAttribute(ae.UnitDistanceAttribute, UnitAttribute):
     _attribute_type: ClassVar[AttributeType]
 
 
-class UnitTimeAttribute(UnitAttribute):
+class UnitTimeAttribute(ae.UnitTimeAttribute, UnitAttribute):
     _attribute_type: ClassVar[AttributeType]
