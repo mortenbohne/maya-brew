@@ -118,13 +118,17 @@ def test_translate_round_trip(cube):
     assert cmds.getAttr(f"{cube}.translate") == [(1.0, 2.0, 3.0)]
 
 
-@pytest.mark.parametrize("attribute_name", ["numericMatrix", "floatMatrix", "typedMatrix"])
+@pytest.mark.parametrize(
+    "attribute_name", ["numericMatrix", "floatMatrix", "typedMatrix"]
+)
 @pytest.mark.parametrize("value_kind", ["mmatrix", "sequence"])
 def test_matrix_round_trip(matrix_node, attribute_name, value_kind):
     from maya_brew import OpenMaya2
     from maya_brew.attributes import cast
 
-    scaled = OpenMaya2.MMatrix([2.0 * (row == column) for row in range(4) for column in range(4)])
+    scaled = OpenMaya2.MMatrix(
+        [2.0 * (row == column) for row in range(4) for column in range(4)]
+    )
     value = scaled if value_kind == "mmatrix" else tuple(scaled)
     attribute = cast(f"{matrix_node}.{attribute_name}")
 
