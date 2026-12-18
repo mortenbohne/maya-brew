@@ -1,4 +1,4 @@
-from typing import Any, assert_type
+from typing import Any, NoReturn, assert_type
 
 from maya_brew import OpenMaya2
 from maya_brew.attributes import cast
@@ -102,3 +102,11 @@ def check_creation(node: Node) -> None:
 def check_ported_methods(plug: OpenMaya2.MPlug) -> None:
     assert_type(cast(plug).node(), Node)
     assert_type(cast(plug).is_readable(), bool)
+
+
+def check_immutable_datatypes(matrix: Matrix, vector: Vector) -> None:
+    assert_type(hash(vector), int)
+    assert_type({vector: "a"}[vector], str)
+    assert_type(vector.x, float)
+    assert_type(vector.normalize(), NoReturn)
+    assert_type(matrix.setToIdentity(), NoReturn)
