@@ -5,9 +5,11 @@ from maya_brew.command_wrapper import (
     ambientLight,
     circle,
     cone,
+    connectAttr,
     connectJoint,
     createNode,
     cylinder,
+    disconnectAttr,
     directionalLight,
     ikHandle,
     ikHandleDisplayScale,
@@ -38,6 +40,7 @@ from maya_brew.command_wrapper import (
     removeJoint,
     spaceLocator,
     sphere,
+    isConnected,
     spotLight,
     torus,
 )
@@ -124,6 +127,14 @@ from maya_brew.nodes.node_types import (
 
 class CustomJoint(Joint):
     pass
+
+
+class CustomAttributeTarget:
+    def __init__(self, path: str):
+        self._path = path
+
+    def name(self) -> str:
+        return self._path
 
 
 def check_global_setting_types(mode: bool) -> None:
@@ -919,6 +930,31 @@ def check_create_node_types(node_type: str, shared: bool) -> None:
 
 def check_generic_node_is_rejected() -> None:
     createNode(Node)  # type: ignore[type-var]
+
+
+def check_attribute_command_types(mode: bool) -> None:
+    source = "source_node.output"
+    destination = "destination_node.input"
+    custom_source = CustomAttributeTarget(source)
+    custom_destination = CustomAttributeTarget(destination)
+
+    assert_type(connectAttr(source, destination), None)
+    assert_type(connectAttr(custom_source, custom_destination, force=True), None)
+    assert_type(connectAttr(custom_source, destination, f=mode, na=mode), None)
+    assert_type(connectAttr(source, destination, referenceDest=destination), None)
+    assert_type(connectAttr(source, destination, rd=destination), None)
+
+    assert_type(disconnectAttr(source, destination), None)
+    assert_type(disconnectAttr(custom_source, custom_destination, nextAvailable=mode), None)
+    assert_type(disconnectAttr(source, destination, na=mode), None)
+
+    assert_type(isConnected(source, destination), bool)
+    assert_type(isConnected(custom_source, custom_destination, ignoreUnitConversion=mode), bool)
+    assert_type(isConnected(source, destination, iuc=mode), bool)
+
+    connectAttr(1, destination)  # type: ignore[arg-type]
+    disconnectAttr(source, 2)  # type: ignore[arg-type]
+    isConnected(3, destination)  # type: ignore[arg-type]
 
 
 def check_poly_plane_types(history: bool, create_object: bool) -> None:

@@ -3,6 +3,7 @@
 from ._commands_ls import ls as ls
 from .concrete_nodes import ConcreteNode
 from collections.abc import Sequence
+from maya_brew.command_wrapper.extension_utils import AttributeTarget
 from maya_brew.nodes._foundation.node_extensions import Node
 from maya_brew.nodes.node_state import NodeState
 from maya_brew.nodes.node_types import AmbientLight, BlendShape, Cluster, DeltaMush, DirectionalLight, Ffd, FlexorShape, IkEffector, IkHandle, IkSolver, Joint, MakeNurbCircle, MakeNurbCone, MakeNurbCube, MakeNurbCylinder, MakeNurbPlane, MakeNurbSphere, MakeNurbTorus, MakeNurbsSquare, NonLinear, PointLight, PolyCone, PolyCube, PolyCylinder, PolyHelix, PolyPipe, PolyPlane, PolyPlatonicSolid, PolyPrimitiveMisc, PolyPrism, PolyPyramid, PolySphere, PolyTorus, ProximityWrap, Sculpt, SkinCluster, SoftMod, SpotLight, Tension, TextureDeformer, Transform, Wire
@@ -753,6 +754,9 @@ def cone(
 ) -> Any: ...
 
 
+def connectAttr(*args: AttributeTarget, force: bool = ..., f: bool = ..., lock: bool = ..., l: bool = ..., nextAvailable: bool = ..., na: bool = ..., referenceDest: str = ..., rd: str = ...) -> None: ...
+
+
 def connectJoint(*args: str | Node | Sequence[str | Node], connectMode: bool = ..., cm: bool = ..., parentMode: bool = ..., pm: bool = ...) -> None: ...
 
 
@@ -1200,6 +1204,9 @@ def directionalLight(
 ) -> Any: ...
 
 
+def disconnectAttr(*args: AttributeTarget, nextAvailable: bool = ..., na: bool = ...) -> None: ...
+
+
 class _FlexorFlags(TypedDict, total=False):
     atBones: bool
     ab: bool
@@ -1394,6 +1401,9 @@ def ikSystemInfo(*args: bool, query: bool = ..., q: bool = ..., globalSnapHandle
 
 
 def insertJoint(*args: str | Node | Sequence[str | Node]) -> Joint: ...
+
+
+def isConnected(*args: AttributeTarget, ignoreUnitConversion: bool = ..., iuc: bool = ...) -> bool: ...
 
 
 class _JointFlags(TypedDict, total=False):
@@ -6253,4 +6263,4 @@ def wire(
 def wrinkle(*args: str | Node | Sequence[str | Node], axis: tuple[float, float, float] = ..., ax: tuple[float, float, float] = ..., branchDepth: int = ..., bd: int = ..., branchCount: int = ..., brc: int = ..., crease: str = ..., cr: str = ..., center: tuple[float, float, float] = ..., ct: tuple[float, float, float] = ..., dropoffDistance: float = ..., dds: float = ..., envelope: float = ..., en: float = ..., randomness: float = ..., rnd: float = ..., style: str = ..., st: str = ..., thickness: float = ..., th: float = ..., uvSpace: tuple[float, float, float, float, float] = ..., uv: tuple[float, float, float, float, float] = ..., wrinkleCount: int = ..., wc: int = ..., wrinkleIntensity: float = ..., wi: float = ...) -> tuple[Node, ...]: ...
 
 
-__all__ = ["CreateJiggleDeformer", "CreateWrap", "ambientLight", "blendShape", "circle", "cluster", "cone", "connectJoint", "createNode", "cylinder", "deformer", "deltaMush", "directionalLight", "flexor", "ikHandle", "ikHandleDisplayScale", "ikSolver", "ikSystemInfo", "insertJoint", "joint", "jointDisplayScale", "lattice", "ls", "mirrorJoint", "nonLinear", "nurbsCube", "nurbsPlane", "nurbsSquare", "pointLight", "polyCone", "polyCube", "polyCylinder", "polyHelix", "polyPipe", "polyPlane", "polyPlatonicSolid", "polyPrimitive", "polyPrism", "polyPyramid", "polySphere", "polyTorus", "proximityWrap", "removeJoint", "sculpt", "skinCluster", "softMod", "spaceLocator", "sphere", "spotLight", "tension", "textureDeformer", "torus", "wire", "wrinkle"]
+__all__ = ["CreateJiggleDeformer", "CreateWrap", "ambientLight", "blendShape", "circle", "cluster", "cone", "connectAttr", "connectJoint", "createNode", "cylinder", "deformer", "deltaMush", "directionalLight", "disconnectAttr", "flexor", "ikHandle", "ikHandleDisplayScale", "ikSolver", "ikSystemInfo", "insertJoint", "isConnected", "joint", "jointDisplayScale", "lattice", "ls", "mirrorJoint", "nonLinear", "nurbsCube", "nurbsPlane", "nurbsSquare", "pointLight", "polyCone", "polyCube", "polyCylinder", "polyHelix", "polyPipe", "polyPlane", "polyPlatonicSolid", "polyPrimitive", "polyPrism", "polyPyramid", "polySphere", "polyTorus", "proximityWrap", "removeJoint", "sculpt", "skinCluster", "softMod", "spaceLocator", "sphere", "spotLight", "tension", "textureDeformer", "torus", "wire", "wrinkle"]

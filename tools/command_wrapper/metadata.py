@@ -53,6 +53,9 @@ COMMANDS: dict[Callable[..., Any], Signature] = {
         argument_type="float",
         flag_type_overrides={"ikfk": "float | bool"},
     ),
+    extensions.connectAttr: CommandSignature(argument_type="AttributeTarget"),
+    extensions.disconnectAttr: CommandSignature(argument_type="AttributeTarget"),
+    extensions.isConnected: CommandSignature(argument_type="AttributeTarget"),
     extensions.insertJoint: CommandSignature(
         argument_type="str | Node | Sequence[str | Node]",
     ),

@@ -3,7 +3,7 @@
 from collections.abc import Sequence
 from maya_brew.nodes.node_types import Joint
 from typing import Any
-from maya_brew.command_wrapper.extension_utils import UNSET, Unset
+from maya_brew.command_wrapper.extension_utils import AttributeTarget, UNSET, Unset
 from maya_brew.command_wrapper import extensions as extensions
 from maya_brew.nodes._foundation.node_extensions import Node
 
@@ -649,6 +649,33 @@ def cone(
     )
 
 
+def connectAttr(
+    *args: AttributeTarget,
+    force: bool | Unset = UNSET,
+    f: bool | Unset = UNSET,
+    lock: bool | Unset = UNSET,
+    l: bool | Unset = UNSET,
+    nextAvailable: bool | Unset = UNSET,
+    na: bool | Unset = UNSET,
+    referenceDest: str | Unset = UNSET,
+    rd: str | Unset = UNSET,
+) -> None:
+    kwargs = {
+        "force": force,
+        "f": f,
+        "lock": lock,
+        "l": l,
+        "nextAvailable": nextAvailable,
+        "na": na,
+        "referenceDest": referenceDest,
+        "rd": rd,
+    }
+    return extensions.connectAttr(
+        *args,
+        **{flag: value for flag, value in kwargs.items() if value is not UNSET},
+    )
+
+
 def connectJoint(
     *args: str | Node | Sequence[str | Node],
     connectMode: bool | Unset = UNSET,
@@ -1083,6 +1110,21 @@ def directionalLight(
     )
 
 
+def disconnectAttr(
+    *args: AttributeTarget,
+    nextAvailable: bool | Unset = UNSET,
+    na: bool | Unset = UNSET,
+) -> None:
+    kwargs = {
+        "nextAvailable": nextAvailable,
+        "na": na,
+    }
+    return extensions.disconnectAttr(
+        *args,
+        **{flag: value for flag, value in kwargs.items() if value is not UNSET},
+    )
+
+
 def flexor(
     *args: str | Node | Sequence[str | Node],
     edit: bool | Unset = UNSET,
@@ -1349,6 +1391,21 @@ def insertJoint(
     kwargs = {
     }
     return extensions.insertJoint(
+        *args,
+        **{flag: value for flag, value in kwargs.items() if value is not UNSET},
+    )
+
+
+def isConnected(
+    *args: AttributeTarget,
+    ignoreUnitConversion: bool | Unset = UNSET,
+    iuc: bool | Unset = UNSET,
+) -> bool:
+    kwargs = {
+        "ignoreUnitConversion": ignoreUnitConversion,
+        "iuc": iuc,
+    }
+    return extensions.isConnected(
         *args,
         **{flag: value for flag, value in kwargs.items() if value is not UNSET},
     )
@@ -4858,4 +4915,4 @@ def wrinkle(
     )
 
 
-__all__ = ["CreateJiggleDeformer", "CreateWrap", "ambientLight", "blendShape", "circle", "cluster", "cone", "connectJoint", "createNode", "cylinder", "deformer", "deltaMush", "directionalLight", "flexor", "ikHandle", "ikHandleDisplayScale", "ikSolver", "ikSystemInfo", "insertJoint", "joint", "jointDisplayScale", "lattice", "ls", "mirrorJoint", "nonLinear", "nurbsCube", "nurbsPlane", "nurbsSquare", "pointLight", "polyCone", "polyCube", "polyCylinder", "polyHelix", "polyPipe", "polyPlane", "polyPlatonicSolid", "polyPrimitive", "polyPrism", "polyPyramid", "polySphere", "polyTorus", "proximityWrap", "removeJoint", "sculpt", "skinCluster", "softMod", "spaceLocator", "sphere", "spotLight", "tension", "textureDeformer", "torus", "wire", "wrinkle"]
+__all__ = ["CreateJiggleDeformer", "CreateWrap", "ambientLight", "blendShape", "circle", "cluster", "cone", "connectAttr", "connectJoint", "createNode", "cylinder", "deformer", "deltaMush", "directionalLight", "disconnectAttr", "flexor", "ikHandle", "ikHandleDisplayScale", "ikSolver", "ikSystemInfo", "insertJoint", "isConnected", "joint", "jointDisplayScale", "lattice", "ls", "mirrorJoint", "nonLinear", "nurbsCube", "nurbsPlane", "nurbsSquare", "pointLight", "polyCone", "polyCube", "polyCylinder", "polyHelix", "polyPipe", "polyPlane", "polyPlatonicSolid", "polyPrimitive", "polyPrism", "polyPyramid", "polySphere", "polyTorus", "proximityWrap", "removeJoint", "sculpt", "skinCluster", "softMod", "spaceLocator", "sphere", "spotLight", "tension", "textureDeformer", "torus", "wire", "wrinkle"]

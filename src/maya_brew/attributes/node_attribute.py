@@ -717,16 +717,3 @@ _API_TYPE_SUBCLASS_MAP = {
     "kMatrixAttribute": MatrixAttribute,
     "kGenericAttribute": GenericAttribute,
 }
-
-
-class AttributeAccessor:
-    def __init__(self, node: "Node"):
-        self._node = node
-
-    def __getattr__(self, attr_name: str):
-        try:
-            return Attribute(f"{self._node}.{attr_name}")
-        except (ValueError, RuntimeError, NotImplementedError, AttributeError) as e:
-            raise MayaBrewAttributeError(
-                f"Failed to access attribute '{attr_name}' on node '{self._node}'"
-            ) from e
