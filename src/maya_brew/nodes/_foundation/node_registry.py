@@ -15,6 +15,8 @@ logger = get_logger(__name__)
 
 
 SNAPSHOT_MODULE = "constants"
+# Classes report the module users import them from, not their generated snapshot.
+PUBLIC_MODULE = "maya_brew.node_types"
 
 
 def snapshot_package_name(major_version: str) -> str:
@@ -50,6 +52,8 @@ class NodeRegistry:
             )
             self._loaded = True
             return
+        for wrapper in module.TYPE_CLASSES.values():
+            wrapper.__module__ = PUBLIC_MODULE
         self._classes.update(module.TYPE_CLASSES)
         self._loaded = True
 
@@ -80,7 +84,7 @@ class NodeRegistry:
             )
             wrapper._maya_type = name
             wrapper._abstract = name not in concrete
-            wrapper.__module__ = __name__
+            wrapper.__module__ = PUBLIC_MODULE
             self._classes[name] = wrapper
             parent = wrapper
         return parent

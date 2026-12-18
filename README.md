@@ -55,7 +55,7 @@ direct constructors remain explicit.
 
 ```python
 from maya_brew.nodes.casting import cast
-from maya_brew.nodes.node_types import Transform
+from maya_brew.node_types import Transform
 
 node = cast("my_transform")
 assert isinstance(node, Transform)

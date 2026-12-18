@@ -3,7 +3,7 @@ from typing import Any
 
 from ... import _maya_cmds
 from ...nodes._foundation.node_extensions import Node
-from ...nodes.node_types import Joint
+from ...node_types import Joint
 from ..extension_utils import _call_command, _node_result, _node_target_names
 
 

@@ -6,7 +6,7 @@ from typing import Any, TypedDict, Unpack
 from .. import _maya_cmds
 from ..exceptions import MayaBrewAttributeError
 from ..nodes._foundation.node_extensions import Node
-from .attribute_types import (
+from ..attribute_types import (
     EnumAttribute,
     MatrixAttribute,
     MessageAttribute,

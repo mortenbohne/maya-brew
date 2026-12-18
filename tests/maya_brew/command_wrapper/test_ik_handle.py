@@ -4,7 +4,7 @@ from maya_brew import cmds
 from maya_brew.command_wrapper import ikHandle
 from maya_brew.exceptions import NodeCastingException, NodeException
 from maya_brew.nodes.casting import cast
-from maya_brew.nodes.node_types import IkEffector, IkHandle, Transform
+from maya_brew.node_types import IkEffector, IkHandle, Transform
 
 
 @pytest.fixture

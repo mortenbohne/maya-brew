@@ -1,6 +1,6 @@
 import maya.cmds as cmds
 import maya_brew
-import maya_brew.nodes.node_types
+import maya_brew.node_types
 import maya_brew.scene
 import pytest
 from maya_brew import OpenMaya2
@@ -27,7 +27,7 @@ def brew_transform():
     """
     Fixture to return the node object of the test cube.
     """
-    yield maya_brew.nodes.node_types.Transform.create("test_transform")
+    yield maya_brew.node_types.Transform.create("test_transform")
 
 
 @pytest.fixture(autouse=True)

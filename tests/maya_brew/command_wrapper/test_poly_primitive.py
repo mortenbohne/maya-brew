@@ -3,7 +3,7 @@ import pytest
 from maya_brew import cmds
 from maya_brew.exceptions import NodeException
 from maya_brew.nodes.node_state import NodeState
-from maya_brew.nodes.node_types import (
+from maya_brew.node_types import (
     PolyCone,
     PolyCube,
     PolyCylinder,

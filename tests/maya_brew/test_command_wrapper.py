@@ -2,7 +2,7 @@ import maya.cmds as cmds
 import pytest
 from maya_brew.command_wrapper import createNode
 from maya_brew.exceptions import AbstractNodeCreationError
-from maya_brew.nodes.node_types import (
+from maya_brew.node_types import (
     DagNode,
     Joint,
     MultiplyDivide,

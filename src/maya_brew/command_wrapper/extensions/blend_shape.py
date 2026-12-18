@@ -1,5 +1,5 @@
 from ... import _maya_cmds
-from ...nodes.node_types import BlendShape
+from ...node_types import BlendShape
 from ..extension_utils import _single_node_result, mode_node_command
 
 blendShape = mode_node_command(

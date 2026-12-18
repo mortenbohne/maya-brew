@@ -32,7 +32,7 @@ def generate_primitive_overloads(
     lines = [
         "\n\nfrom typing import Any, Literal, TypedDict, Unpack, overload\n",
         "from maya_brew.nodes.node_state import NodeState\n",
-        f"from maya_brew.nodes.node_types import {history_type}, Transform\n",
+        f"from maya_brew.node_types import {history_type}, Transform\n",
     ]
     for name, fields in ((mode_flags, mode_fields), (create_flags, create_fields)):
         lines.append(render_typed_dict(name, fields))

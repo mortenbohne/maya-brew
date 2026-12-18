@@ -4,7 +4,7 @@ import maya_brew.nodes.casting
 import pytest
 from maya_brew.exceptions import NodeCastingException, NodeException
 from maya_brew.nodes.casting import cast
-from maya_brew.nodes.node_types import (
+from maya_brew.node_types import (
     DagNode,
     Joint,
     Mesh,

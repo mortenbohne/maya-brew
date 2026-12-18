@@ -3,7 +3,7 @@ import pytest
 from maya_brew import cmds
 from maya_brew.command_wrapper import insertJoint
 from maya_brew.exceptions import NodeCastingException, NodeException
-from maya_brew.nodes.node_types import Joint
+from maya_brew.node_types import Joint
 
 
 @pytest.fixture

@@ -40,7 +40,7 @@ def generate_mode_overloads(
     ]
     if policy.node_imports:
         lines.append(
-            f"from maya_brew.nodes.node_types import {', '.join(policy.node_imports)}\n"
+            f"from maya_brew.node_types import {', '.join(policy.node_imports)}\n"
         )
     lines.append(render_typed_dict(common_name, common))
     for name, fields in ((create_name, create_fields), (mode_name, mode_fields)):

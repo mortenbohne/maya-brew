@@ -6,7 +6,7 @@ from maya_brew.command_wrapper.extensions.flexor import (
     FlexorType,
 )
 from maya_brew.exceptions import NodeException
-from maya_brew.nodes import node_types
+from maya_brew import node_types
 
 
 def test_flexor_creation_returns_flexor_shape_wrapper() -> None:

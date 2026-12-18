@@ -1,7 +1,7 @@
 # AUTO-GENERATED; DO NOT EDIT.
 # @generated
 from collections.abc import Sequence
-from maya_brew.nodes.node_types import Joint
+from maya_brew.node_types import Joint
 from typing import Any
 from maya_brew.command_wrapper.extension_utils import AttributeTarget, UNSET, Unset
 from maya_brew.command_wrapper import extensions as extensions

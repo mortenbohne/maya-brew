@@ -3,7 +3,7 @@ from typing import Any
 from ... import _maya_cmds
 from ...exceptions import NodeException
 from ...nodes._foundation.node_extensions import Node
-from ...nodes.node_types import FlexorShape
+from ...node_types import FlexorShape
 from ..extension_utils import _first_node_result, mode_node_command
 
 

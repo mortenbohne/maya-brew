@@ -321,7 +321,7 @@ def generate_command_files(
             and return_annotation is not node_extensions.Node
         ):
             return_type = return_annotation.__name__
-            node_import = f"from maya_brew.nodes.node_types import {return_type}\n"
+            node_import = f"from maya_brew.node_types import {return_type}\n"
             runtime.insert(2, node_import)
             stub.append(node_import)
         flags = resolve_command_flags(function_name, policy)

@@ -14,7 +14,7 @@ from maya_brew.exceptions import (
     NodeCastingException,
     NodeException,
 )
-from maya_brew.nodes import node_types
+from maya_brew import node_types
 
 
 @dataclass(frozen=True)

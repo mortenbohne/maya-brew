@@ -54,3 +54,4 @@ if MAYA_BREW_AUTOINIT:
     init()
 
 from . import command_wrapper as cmds  # noqa: E402, F401
+from . import attribute_types, datatypes, node_types  # noqa: E402, F401

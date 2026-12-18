@@ -18,6 +18,9 @@ from .native_attribute_hierarchy import (
 
 logger = get_logger(__name__)
 
+# Classes report the module users import them from, not their generated snapshot.
+PUBLIC_MODULE = "maya_brew.attribute_types"
+
 
 def generated_package_name() -> str:
     return _generated.__name__
@@ -54,7 +57,7 @@ def _create_class(
         attribute_extensions.get_bases(name, parent),
         {"_attribute_type": attribute_type},
     )
-    wrapper.__module__ = __name__
+    wrapper.__module__ = PUBLIC_MODULE
     return wrapper
 
 
@@ -75,6 +78,8 @@ class AttributeRegistry:
             self._type_classes = build_runtime_classes()
         else:
             self._type_classes = snapshot.TYPE_CLASSES
+            for wrapper in self._type_classes.values():
+                wrapper.__module__ = PUBLIC_MODULE
         self._classes_by_name = _index_by_name(self._type_classes)
 
     def get_class(self, attribute_type: AttributeType) -> type[Attribute]:

@@ -23,7 +23,7 @@ def test_late_loaded_plugin_fallback(plugin_type):
     local = NodeRegistry()
     wrapper = local.get_or_create_class(plugin_type)
     assert wrapper._maya_type == plugin_type
-    assert wrapper.__module__ == node_registry.__name__
+    assert wrapper.__module__ == "maya_brew.node_types"
 
 
 def test_missing_version_snapshot_warns_and_falls_back(monkeypatch, caplog):
@@ -32,5 +32,5 @@ def test_missing_version_snapshot_warns_and_falls_back(monkeypatch, caplog):
     local = NodeRegistry()
     wrapper = local.get_or_create_class("transform")
 
-    assert wrapper.__module__ == node_registry.__name__
+    assert wrapper.__module__ == "maya_brew.node_types"
     assert caplog.text.count("No generated node snapshot for Maya 9999") == 1

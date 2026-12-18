@@ -1,7 +1,7 @@
 ---
-# Runs mypy over the attribute package, datatypes and their typing tests. Scoped
-# to code that type-checks cleanly today; widen it as other packages are brought
-# in line.
+# Runs mypy over the attribute package, datatypes, the public type modules and
+# their typing tests. Scoped to code that type-checks cleanly today; widen it as
+# other packages are brought in line.
 
 name: Type Check
 
@@ -44,3 +44,4 @@ jobs:
         run: >
           uv run --with mypy==2.5.0 mypy --warn-unused-ignores
           tests/typing/attributes.py src/maya_brew/attributes src/maya_brew/datatypes.py
+          src/maya_brew/attribute_types.py src/maya_brew/node_types.py

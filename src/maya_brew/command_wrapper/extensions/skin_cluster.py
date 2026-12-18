@@ -1,5 +1,5 @@
 from ... import _maya_cmds
-from ...nodes.node_types import SkinCluster
+from ...node_types import SkinCluster
 from ..extension_utils import _single_node_result, mode_node_command
 
 skinCluster = mode_node_command(

@@ -4,7 +4,7 @@ from typing import Any
 from ... import _maya_cmds
 from ...exceptions import NodeException
 from ...nodes._foundation.node_extensions import Node
-from ...nodes.node_types import TextureDeformer
+from ...node_types import TextureDeformer
 from ..extension_utils import (
     _first_node_result,
     _normalize_node_flag_value,
